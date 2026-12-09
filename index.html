@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ammora store — Profil Bisnis & Kontak Resmi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Quicksand', 'sans-serif'],
+                        body: ['Plus Jakarta Sans', 'sans-serif'],
+                        script: ['Pacifico', 'cursive'],
+                    },
+                    colors: {
+                        baby: { 50:'#F5FAFF',100:'#EFF7FF',200:'#D6EAFF',300:'#B5DAFF',400:'#8AC4FF',500:'#6BB5FF',600:'#4A9DEC',700:'#2E7CC9' },
+                        mint: { 100:'#E3FBEF',200:'#BDF2D5',400:'#86E3B0',500:'#5FD39A',600:'#3FBF84',700:'#2A9D6B' },
+                        navy: { 800:'#2B4257',600:'#506B84',400:'#6C869E' },
+                        blush: { 100:'#FFF0F6',200:'#FFD6E7',300:'#FFB7D5',400:'#FF8FB8' }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(107, 181, 255, 0.16)',
+                        'card': '0 8px 24px -4px rgba(74, 157, 236, 0.10)',
+                        'glow': '0 0 20px rgba(107, 181, 255, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ============ MARQUEE (digerakkan JS, bukan CSS animation) ============ */
+        .marquee-wrap {
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+            padding: 6px 0;
+            user-select: none;
+            position: relative;
+            z-index: 10;
+        }
+        .marquee-track {
+            display: inline-flex;
+            align-items: center;
+            will-change: transform;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: clamp(2rem, 7vw, 5rem);
+            letter-spacing: 0.02em;
+            color: #2B4257;
+        }
+        .marquee-track span { padding-right: 2rem; }
+        .marquee-outline {
+            color: transparent;
+            -webkit-text-stroke: 2px #6BB5FF;
+        }
+
+        /* ============ PESAWAT KERTAS ============ */
+        .scroll-plane {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 56px;
+            height: 56px;
+            z-index: 60;
+            pointer-events: none;
+            will-change: transform;
+            filter: drop-shadow(0 14px 12px rgba(43, 66, 87, 0.28));
+        }
+
+        /* ============ GAYA UMUM ============ */
+        body {
+            background-color: #FFF0F6;
+            background-image:
+                radial-gradient(at 10% 10%, rgba(255, 183, 213, 0.55) 0px, transparent 50%),
+                radial-gradient(at 90% 80%, rgba(167, 243, 208, 0.60) 0px, transparent 50%),
+                linear-gradient(135deg, #FFD6E7 0%, #FFF0F6 40%, #E3FBEF 70%, #BDF2D5 100%);
+            background-attachment: fixed;
+            color: #2B4257;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .gingham-bg {
+            background-color: #FFE4F0;
+            background-image:
+                linear-gradient(90deg, rgba(255,255,255,0.55) 50%, transparent 50%),
+                linear-gradient(rgba(255,255,255,0.55) 50%, transparent 50%);
+            background-size: 28px 28px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid #D6EAFF;
+            box-shadow: 0 10px 30px -6px rgba(74, 157, 236, 0.12);
+        }
+
+        @keyframes floatSlow { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+        @keyframes floatReverse { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(7px) rotate(-2deg); } }
+        @keyframes pulseSparkle { 0%,100% { transform: scale(1) rotate(0deg); opacity: .85; } 50% { transform: scale(1.25) rotate(15deg); opacity: 1; } }
+        @keyframes wiggleMascot { 0%,100% { transform: rotate(0) scale(1); } 25% { transform: rotate(-5deg) scale(1.04); } 75% { transform: rotate(5deg) scale(1.04); } }
+        @keyframes shimmerSweep { 0% { transform: translateX(-120%) skewX(-20deg); } 100% { transform: translateX(220%) skewX(-20deg); } }
+
+        .animate-float { animation: floatSlow 4.5s ease-in-out infinite; }
+        .animate-float-delay { animation: floatReverse 5.2s ease-in-out infinite; }
+        .animate-sparkle { animation: pulseSparkle 2.8s ease-in-out infinite; }
+        .mascot-wrapper:hover .mascot-avatar { animation: wiggleMascot 0.65s ease-in-out; }
+
+        .btn-shimmer { position: relative; overflow: hidden; }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute; top: 0; left: 0;
+            width: 45%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+            transform: translateX(-120%) skewX(-20deg);
+        }
+        .btn-shimmer:hover::after { animation: shimmerSweep 0.85s ease-in-out; }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
+        }
+        .reveal-up.is-visible { opacity: 1; transform: translateY(0); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FFF0F6; }
+        ::-webkit-scrollbar-thumb { background: #FFB7D5; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #86EFAC; }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-baby-200 selection:text-navy-800">
+
+    <!-- ===== MARQUEE 2 BARIS (arah berlawanan, makin kencang saat scroll) ===== -->
+    <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee-track" data-dir="-1">
+            <span>AMMORA STORE ✦ DESAIN GEMAS ♡ LAYANAN DIGITAL ✦</span>
+            <span>AMMORA STORE ✦ DESAIN GEMAS ♡ LAYANAN DIGITAL ✦</span>
+            <span>AMMORA STORE ✦ DESAIN GEMAS ♡ LAYANAN DIGITAL ✦</span>
+            <span>AMMORA STORE ✦ DESAIN GEMAS ♡ LAYANAN DIGITAL ✦</span>
+        </div>
+    </div>
+    <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee-track marquee-outline" data-dir="1">
+            <span>ammora store ♡ trusted ♡ fast response ♡</span>
+            <span>ammora store ♡ trusted ♡ fast response ♡</span>
+            <span>ammora store ♡ trusted ♡ fast response ♡</span>
+            <span>ammora store ♡ trusted ♡ fast response ♡</span>
+        </div>
+    </div>
+
+    <!-- ===== PESAWAT KERTAS ===== -->
+    <div id="scroll-plane" class="scroll-plane" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+            <polygon points="6,32 58,10 42,54 31,37" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="31,37 58,10 42,54" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+            <line x1="6" y1="32" x2="31" y2="37" stroke="#1e293b" stroke-width="2.5"/>
+        </svg>
+    </div>
+
+    <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Toast -->
+    <div id="copyToast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
+        <div class="bg-white/95 backdrop-blur-md border-2 border-baby-300 text-navy-800 px-5 py-2.5 rounded-full shadow-glow flex items-center gap-2.5 text-sm font-heading font-bold">
+            <span class="w-6 h-6 rounded-full bg-blush-100 text-blush-400 flex items-center justify-center text-xs">♡</span>
+            <span id="toastMessage">Berhasil disalin ke clipboard!</span>
+        </div>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <header class="sticky top-0 z-40 px-4 pt-3 pb-2">
+        <nav class="max-w-4xl mx-auto glass-card rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between transition-all">
+            <a href="#home" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-baby-600 to-baby-400 flex items-center justify-center text-white shadow-sm group-hover:scale-110 transition-transform">
+                    <span class="text-sm">✦</span>
+                </div>
+                <span id="navStoreName" class="font-heading font-bold text-lg tracking-tight text-navy-800">
+                    ammora <span class="text-baby-600">Store</span>
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-heading font-bold uppercase tracking-wider text-navy-600">
+                <a href="#home" class="px-3.5 py-2 rounded-full hover:bg-baby-100 hover:text-baby-600 transition-colors">Home</a>
+                <a href="#tentang" class="px-3.5 py-2 rounded-full hover:bg-baby-100 hover:text-baby-600 transition-colors">Tentang Toko</a>
+                <a href="#sosmed" class="px-3.5 py-2 rounded-full hover:bg-baby-100 hover:text-baby-600 transition-colors">Sosial Media</a>
+                <a href="#komunitas" class="px-3.5 py-2 rounded-full hover:bg-baby-100 hover:text-baby-600 transition-colors">Saluran</a>
+                <a href="#kontak" class="px-3.5 py-2 rounded-full bg-mint-400 text-navy-800 hover:bg-mint-500 shadow-sm transition-all ml-1">Kontak</a>
+            </div>
+
+            <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2 rounded-full bg-baby-100 text-baby-600 hover:bg-baby-200 transition-colors">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </nav>
+
+        <div id="mobileMenuDrawer" class="hidden md:hidden max-w-4xl mx-auto mt-2 glass-card rounded-3xl p-4 shadow-soft">
+            <div class="flex flex-col gap-1.5 font-heading font-bold text-sm text-navy-800">
+                <a href="#home" class="mobile-link px-4 py-2.5 rounded-2xl hover:bg-baby-100 hover:text-baby-600 flex items-center justify-between"><span>Home</span><span class="text-baby-400">✦</span></a>
+                <a href="#tentang" class="mobile-link px-4 py-2.5 rounded-2xl hover:bg-baby-100 hover:text-baby-600 flex items-center justify-between"><span>Tentang Toko</span><span class="text-blush-300">♡</span></a>
+                <a href="#sosmed" class="mobile-link px-4 py-2.5 rounded-2xl hover:bg-baby-100 hover:text-baby-600 flex items-center justify-between"><span>Sosial Media</span><span class="text-baby-400">✦</span></a>
+                <a href="#komunitas" class="mobile-link px-4 py-2.5 rounded-2xl hover:bg-baby-100 hover:text-baby-600 flex items-center justify-between"><span>Saluran</span><span class="text-blush-300">♡</span></a>
+                <a href="#kontak" class="mobile-link mt-1 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-mint-400 to-mint-500 text-navy-800 text-center shadow-sm">Hubungi Admin Sekarang ♡</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 pt-3 pb-20 space-y-8 sm:space-y-10">
+
+        <!-- HERO -->
+        <section id="home" class="reveal-up">
+            <div id="heroCard" class="glass-card rounded-[2rem] overflow-hidden shadow-soft relative">
+
+                <div class="gingham-bg relative h-48 sm:h-60 w-full overflow-hidden border-b border-baby-200 flex flex-col items-center justify-center px-4 select-none">
+
+                    <div class="absolute top-3 left-4 sm:top-5 sm:left-7 animate-float">
+                        <svg width="48" height="36" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 24C22 10 6 8 6 20C6 32 22 28 32 24Z" fill="#8AC4FF" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <path d="M32 24C42 10 58 8 58 20C58 32 42 28 32 24Z" fill="#8AC4FF" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <path d="M28 26L18 44L25 41L31 28" fill="#6BB5FF" stroke="#FFFFFF" stroke-width="2"/>
+                            <path d="M36 26L46 44L39 41L33 28" fill="#6BB5FF" stroke="#FFFFFF" stroke-width="2"/>
+                            <circle cx="32" cy="24" r="6" fill="#FFB7D5" stroke="#FFFFFF" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+
+                    <div class="absolute top-4 right-5 sm:top-6 sm:right-8 animate-float-delay">
+                        <svg width="44" height="34" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 24C22 10 6 8 6 20C6 32 22 28 32 24Z" fill="#FFB7D5" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <path d="M32 24C42 10 58 8 58 20C58 32 42 28 32 24Z" fill="#FFB7D5" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <circle cx="32" cy="24" r="5.5" fill="#8AC4FF" stroke="#FFFFFF" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+
+                    <div class="hidden sm:block absolute bottom-8 left-12 animate-float-delay opacity-90">
+                        <svg width="74" height="40" viewBox="0 0 74 40" fill="none">
+                            <path d="M18 36H58C65.732 36 72 29.732 72 22C72 14.66 66.353 8.64 59.16 8.05C56.39 3.24 51.18 0 45.2 0C37.24 0 30.61 5.71 29.18 13.26C27.49 12.45 25.6 12 23.6 12C16.64 12 11 17.64 11 24.6C11 25.12 11.03 25.63 11.09 26.13C5.93 27.15 2 31.69 2 37.1C2 37.4 2.02 37.7 2.05 38H18V36Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="hidden sm:block absolute bottom-10 right-12 animate-float opacity-90">
+                        <svg width="68" height="36" viewBox="0 0 74 40" fill="none">
+                            <path d="M18 36H58C65.732 36 72 29.732 72 22C72 14.66 66.353 8.64 59.16 8.05C56.39 3.24 51.18 0 45.2 0C37.24 0 30.61 5.71 29.18 13.26C27.49 12.45 25.6 12 23.6 12C16.64 12 11 17.64 11 24.6C11 25.12 11.03 25.63 11.09 26.13C5.93 27.15 2 31.69 2 37.1C2 37.4 2.02 37.7 2.05 38H18V36Z" fill="white"/>
+                        </svg>
+                    </div>
+
+                    <span class="absolute top-12 left-1/4 text-baby-600 text-lg animate-sparkle">✦</span>
+                    <span class="absolute bottom-12 right-1/4 text-blush-400 text-base animate-sparkle" style="animation-delay: 1s;">♡</span>
+                    <span class="absolute top-9 right-1/3 text-white text-xl drop-shadow animate-sparkle" style="animation-delay: 0.5s;">✦</span>
+
+                    <div class="text-center z-10 -mt-3 sm:-mt-2">
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-white/80 text-baby-600 font-heading font-bold text-[11px] tracking-widest uppercase mb-1.5 shadow-sm">
+                            ✦ Official Business Profile ✦
+                        </span>
+                        <h2 class="font-script text-3xl sm:text-5xl text-white tracking-wide" style="text-shadow: 0 3px 0 #6BB5FF, 0 6px 16px rgba(74, 157, 236, 0.45);">
+                            Welcome to...
+                        </h2>
+                        <p id="heroBannerSubtitle" class="mt-1.5 font-heading font-bold text-xs sm:text-sm text-navy-800 bg-white/85 backdrop-blur-sm px-4 py-1 rounded-full inline-block shadow-sm">
+                            profile bisnis & info kontak resmi ♡
+                        </p>
+                    </div>
+
+                    <svg class="absolute bottom-0 left-0 w-full h-6 sm:h-8 text-white fill-current" viewBox="0 0 1200 60" preserveAspectRatio="none">
+                        <path d="M0,60 L0,30 Q75,0 150,30 T300,30 T450,30 T600,30 T750,30 T900,30 T1050,30 T1200,30 L1200,60 Z" opacity="0.95"></path>
+                    </svg>
+                </div>
+
+                <div class="px-5 sm:px-8 pb-7 pt-2 relative bg-white/90">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+
+                        <div class="flex flex-col sm:flex-row items-center sm:items-end gap-4 text-center sm:text-left -mt-14 sm:-mt-16 z-20">
+                            <div class="mascot-wrapper relative group cursor-pointer" title="Klik untuk menyapa maskot! ♡" onclick="triggerMascotSparkle(event)">
+                                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1.5 bg-gradient-to-tr from-baby-500 via-blush-300 to-baby-300 shadow-soft">
+                                    <div id="mascotContainer" class="mascot-avatar w-full h-full rounded-full bg-baby-100 overflow-hidden flex items-center justify-center relative border-2 border-white">
+                                        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                            <rect width="200" height="200" fill="#E6F3FF"/>
+                                            <circle cx="100" cy="100" r="85" fill="#F5FAFF"/>
+                                            <path d="M52 72 L42 32 L78 52 Z" fill="#FFFFFF" stroke="#6BB5FF" stroke-width="4" stroke-linejoin="round"/>
+                                            <path d="M54 66 L48 42 L70 54 Z" fill="#FFB7D5"/>
+                                            <path d="M148 72 L158 32 L122 52 Z" fill="#FFFFFF" stroke="#6BB5FF" stroke-width="4" stroke-linejoin="round"/>
+                                            <path d="M146 66 L152 42 L130 54 Z" fill="#FFB7D5"/>
+                                            <path d="M42 105 C36 145 48 175 68 182 L132 182 C152 175 164 145 158 105 C154 62 130 44 100 44 C70 44 46 62 42 105 Z" fill="#A6D4FF"/>
+                                            <path d="M56 185 C60 156 78 146 100 146 C122 146 140 156 144 185 Z" fill="#FFFFFF" stroke="#6BB5FF" stroke-width="3"/>
+                                            <path d="M76 148 L100 172 L124 148" fill="#8AC4FF"/>
+                                            <path d="M100 162 L88 155 L88 169 Z" fill="#FFB7D5"/>
+                                            <path d="M100 162 L112 155 L112 169 Z" fill="#FFB7D5"/>
+                                            <circle cx="100" cy="162" r="4" fill="#FF8FB8"/>
+                                            <path d="M58 98 C58 130 76 146 100 146 C124 146 142 130 142 98 C142 68 124 54 100 54 C76 54 58 68 58 98 Z" fill="#FFF6F2"/>
+                                            <path d="M56 96 C58 64 78 50 100 50 C122 50 142 64 144 96 C135 80 124 76 116 90 C108 75 96 75 88 92 C78 76 66 80 56 96 Z" fill="#BCE0FF"/>
+                                            <ellipse cx="80" cy="108" rx="8" ry="10" fill="#2B4257"/>
+                                            <circle cx="77" cy="104" r="3" fill="#FFFFFF"/>
+                                            <circle cx="83" cy="111" r="1.5" fill="#8AC4FF"/>
+                                            <ellipse cx="120" cy="108" rx="8" ry="10" fill="#2B4257"/>
+                                            <circle cx="117" cy="104" r="3" fill="#FFFFFF"/>
+                                            <circle cx="123" cy="111" r="1.5" fill="#8AC4FF"/>
+                                            <ellipse cx="69" cy="119" rx="7" ry="4" fill="#FFB7D5" opacity="0.75"/>
+                                            <ellipse cx="131" cy="119" rx="7" ry="4" fill="#FFB7D5" opacity="0.75"/>
+                                            <path d="M93 122 Q96.5 126 100 122 Q103.5 126 107 122" fill="none" stroke="#2B4257" stroke-width="2.5" stroke-linecap="round"/>
+                                            <path d="M132 62 C126 54 118 55 120 63 C122 70 129 66 132 62 Z" fill="#FFB7D5"/>
+                                            <path d="M132 62 C138 54 146 55 144 63 C142 70 135 66 132 62 Z" fill="#FFB7D5"/>
+                                            <circle cx="132" cy="62" r="3" fill="#FFFFFF"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <span id="storeStatusBadge" class="absolute bottom-1 right-1 bg-white px-2 py-0.5 rounded-full border border-baby-200 shadow-sm text-[11px] font-heading font-bold text-baby-600 flex items-center gap-1">
+                                    <span id="storeStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                    <span id="storeStatusText">Open</span>
+                                </span>
+                            </div>
+
+                            <div class="pb-1">
+                                <div class="flex items-center justify-center sm:justify-start gap-2">
+                                    <h1 id="heroStoreName" class="font-heading font-bold text-2xl sm:text-3xl text-navy-800 tracking-tight">ammora store</h1>
+                                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-baby-500 text-white text-xs shadow-sm" title="Toko Terverifikasi & Amanah">✓</span>
+                                </div>
+                                <p id="heroTagline" class="text-xs sm:text-sm text-navy-400 font-medium mt-0.5 whitespace-pre-line">
+                                    @ammorastoree • Tempat Layanan Kebutuhan Digital & Desain Gemas ♡
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-center sm:justify-end">
+                            <a id="heroPrimaryCta" href="#kontak" class="btn-shimmer inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-mint-400 to-mint-500 hover:from-mint-500 hover:to-mint-600 text-navy-800 font-heading font-bold text-sm shadow-soft hover:-translate-y-0.5 transition-all">
+                                <i data-lucide="message-circle-heart" class="w-4 h-4"></i>
+                                <span>Chat Admin Sekarang</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <p id="heroDescription" class="mt-5 text-sm sm:text-base text-navy-600 leading-relaxed whitespace-pre-line text-center sm:text-left"></p>
+
+                    <div id="heroBadgesContainer" class="mt-4 flex flex-wrap items-center justify-center sm:justify-start gap-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TENTANG -->
+        <section id="tentang" class="reveal-up">
+            <div class="glass-card rounded-[2rem] p-6 sm:p-8 relative overflow-hidden">
+                <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-baby-200/40 blur-xl pointer-events-none"></div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <div>
+                        <span class="text-[11px] font-heading font-bold uppercase tracking-widest text-baby-600 flex items-center gap-1.5">
+                            <span>✦</span> Kenalan Yuk <span>✦</span>
+                        </span>
+                        <h2 class="font-heading font-bold text-xl sm:text-2xl text-navy-800 mt-0.5">Tentang Toko Kami</h2>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-baby-100 border border-baby-200 text-xs font-heading font-bold text-navy-800 self-start sm:self-auto">
+                        <i data-lucide="clock" class="w-4 h-4 text-baby-600"></i>
+                        <span>Jam Operasional: <span id="storeHoursText" class="text-baby-600">08.00 – 20.30 WIB</span></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div class="p-4 rounded-2xl bg-baby-50/90 border border-baby-200 hover:border-baby-400 hover:-translate-y-1 transition-all">
+                        <div class="w-9 h-9 rounded-xl bg-white text-baby-600 flex items-center justify-center shadow-sm mb-2.5"><i data-lucide="heart-handshake" class="w-5 h-5"></i></div>
+                        <h3 class="font-heading font-bold text-sm text-navy-800">Admin Super Ramah</h3>
+                        <p class="text-xs text-navy-400 mt-1 leading-relaxed">Bebas tanya-tanya dulu tanpa ragu, admin siap membantu dengan sabar dan sepenuh hati ♡</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-baby-50/90 border border-baby-200 hover:border-baby-400 hover:-translate-y-1 transition-all">
+                        <div class="w-9 h-9 rounded-xl bg-white text-blush-400 flex items-center justify-center shadow-sm mb-2.5"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
+                        <h3 class="font-heading font-bold text-sm text-navy-800">Proses Sat-Set & Rapi</h3>
+                        <p class="text-xs text-navy-400 mt-1 leading-relaxed">Setiap pesanan diproses cepat sesuai antrean dengan hasil yang estetik dan memuaskan.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-baby-50/90 border border-baby-200 hover:border-baby-400 hover:-translate-y-1 transition-all">
+                        <div class="w-9 h-9 rounded-xl bg-white text-baby-600 flex items-center justify-center shadow-sm mb-2.5"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+                        <h3 class="font-heading font-bold text-sm text-navy-800">100% Amanah & Legal</h3>
+                        <p class="text-xs text-navy-400 mt-1 leading-relaxed">Kepercayaan pelanggan adalah prioritas utama kami. Testimoni lengkap tersedia di saluran!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOSIAL MEDIA -->
+        <section id="sosmed" class="reveal-up">
+            <div class="text-center mb-5">
+                <span class="text-[11px] font-heading font-bold uppercase tracking-widest text-baby-600">✦ Connect With Us ✦</span>
+                <h2 class="font-heading font-bold text-2xl sm:text-3xl text-navy-800 mt-0.5">Sosial Media Resmi</h2>
+                <p class="text-xs sm:text-sm text-navy-400 mt-1">Hubungi atau ikuti akun resmi kami di bawah ini (waspada akun tiruan ya cantik ♡)</p>
+            </div>
+            <div id="socialsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- SALURAN -->
+        <section id="komunitas" class="reveal-up">
+            <div class="text-center mb-5">
+                <span class="text-[11px] font-heading font-bold uppercase tracking-widest text-baby-600">♡ Join Our Community ♡</span>
+                <h2 class="font-heading font-bold text-2xl sm:text-3xl text-navy-800 mt-0.5">Saluran Resmi</h2>
+                <p class="text-xs sm:text-sm text-navy-400 mt-1">Gabung saluran WhatsApp kami untuk update stok, progres pesanan &amp; testimoni ♡</p>
+            </div>
+            <div id="saluranGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- KONTAK -->
+        <section id="kontak" class="reveal-up">
+            <div class="glass-card rounded-[2rem] p-6 sm:p-8 bg-gradient-to-br from-white/95 to-baby-100/80 text-center relative overflow-hidden">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white text-baby-600 shadow-sm mb-3 animate-float">
+                    <i data-lucide="mail-heart" class="w-6 h-6"></i>
+                </div>
+                <h2 class="font-heading font-bold text-xl sm:text-2xl text-navy-800">Butuh Bantuan atau Mau Tanya-Tanya?</h2>
+                <p class="text-xs sm:text-sm text-navy-600 max-w-lg mx-auto mt-1.5 leading-relaxed">
+                    Jangan sungkan untuk langsung chat admin melalui WhatsApp resmi kami ya! Kami akan membalas pesanmu secepat mungkin ✦
+                </p>
+                <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+                    <a id="footerWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-shimmer inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-mint-400 to-mint-500 hover:from-mint-500 hover:to-mint-600 text-navy-800 font-heading font-bold text-sm shadow-soft hover:-translate-y-0.5 transition-all">
+                        <i data-lucide="phone-call" class="w-4 h-4"></i>
+                        <span>Chat WhatsApp Admin</span>
+                    </a>
+                    <button id="copyWaQuickBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-baby-300 text-navy-800 hover:bg-baby-100 font-heading font-bold text-sm shadow-sm hover:-translate-y-0.5 transition-all">
+                        <i data-lucide="copy" class="w-4 h-4 text-baby-600"></i>
+                        <span id="quickWaNumberText">Salin Nomor WA</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 border-t border-baby-200/80 bg-white/70 backdrop-blur-md py-6 px-4">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-heading font-bold text-sm text-navy-800"><span id="footerStoreName">ammora store</span> <span class="text-blush-400">♡</span></p>
+                <p class="text-xs text-navy-400 mt-0.5">Made with ♡ • Official Contact & Community Hub</p>
+            </div>
+            <a href="#home" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-baby-100 hover:bg-baby-200 text-baby-700 font-heading font-bold text-xs transition-colors">
+                <span>Kembali ke Atas</span>
+                <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+            </a>
+        </div>
+    </footer>
+
+    <a id="floatingWaBtn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp" class="fixed bottom-5 right-5 z-40 group flex items-center gap-2 bg-gradient-to-r from-mint-400 to-mint-500 hover:from-mint-500 hover:to-mint-600 text-navy-800 p-3.5 sm:px-4 sm:py-3 rounded-full shadow-soft hover:scale-105 transition-all">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span class="hidden sm:inline font-heading font-bold text-xs">Chat Admin ♡</span>
+    </a>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT (semua di bawah, setelah elemen HTML ada)                  -->
+    <!-- ===================================================================== -->
+    <script>
+        /* ================= KONFIGURASI TOKO ================= */
+        const STORE_CONFIG = {
+            storeName: "ammora store",
+            tagline: "@ammorastoree\n• Tempat Layanan Kebutuhan Digital & Desain Gemas ♡",
+            bannerSubtitle: "profile bisnis & info kontak resmi ♡",
+            description: "Haii! Selamat datang di ammora store ✦\nKami menyediakan berbagai layanan kebutuhan digital, desain estetik, dan kebutuhan harianmu dengan pelayanan yang ramah, lembut, dan terpercaya. Simpan kontak & gabung saluran kami supaya tidak ketinggalan info terbaru ya! ♡",
+            operatingHours: "08.00 – 20.30 WIB",
+            openHour: 8, openMinute: 0,
+            closeHour: 20, closeMinute: 30,
+
+            // Kosongkan ("") untuk memakai maskot SVG bawaan.
+            // Kalau file tidak ketemu, otomatis balik ke maskot SVG.
+            customMascotUrl: "ammore store.JPEG",
+
+            whatsappNumberRaw: "6285178420607",
+            whatsappNumberDisplay: "0851-7842-0607",
+
+            badges: [
+                { icon: "✦", text: "Fast Response" },
+                { icon: "♡", text: "Trusted Store" },
+                { icon: "✿", text: "Friendly Admin" }
+            ],
+
+            socials: [
+                {
+                    platform: "WhatsApp", code: "WA",
+                    image: "wa.PNG",
+                    handle: "0851-7842-0607", copyValue: "0851-7842-0607",
+                    note: "Fast respon untuk order & konsultasi",
+                    url: "https://wa.me/6285178420607?text=" + encodeURIComponent("Halo Admin ammora store, aku mau tanya-tanya dong ♡"),
+                    accentBg: "bg-sky-100", accentText: "text-sky-600"
+                },
+                {
+                    platform: "TikTok", code: "TT",
+                    image:"tt.PNG",
+                    handle: "@ammorastoree", copyValue: "@ammorastoree",
+                    note: "Konten, promo & update terbaru toko",
+                    url: "https://www.tiktok.com/@ammorastoree",
+                    accentBg: "bg-blue-100", accentText: "text-blue-600"
+                },
+                {
+                    platform: "Instagram", code: "IG",
+                    image: "ig.PNG",
+                    handle: "@ammorastoree", copyValue: "@ammorastoree",
+                    note: "Katalog visual, feed & highlight promo",
+                    url: "https://www.instagram.com/ammorastoree",   // <- cek lagi: sebelumnya "aammorastoree"
+                    accentBg: "bg-pink-100", accentText: "text-pink-500"
+                }
+            ],
+
+            saluran: [
+                {
+                    title: "Saluran Store Utama", code: "ST", handle: "Channel WhatsApp",
+                    image: "ammore store.jpeg",
+                    note: "Info buka/tutup toko & diskusi pelanggan",
+                    url: "https://www.whatsapp.com/channel/0029Vb8Vbvt002T0Re0P2f46",
+                    accentBg: "bg-sky-100", accentText: "text-sky-600"
+                },
+                {
+                    title: "Saluran Jastip", code: "JP", handle: "Channel WhatsApp",
+                    image: "saluran jastip.jpeg",
+                    note: "Pantau progres pesananmu secara real-time",
+                    url: "https://www.whatsapp.com/channel/0029VbEY8xcFnSz7qqEtVP30",
+                    accentBg: "bg-blue-100", accentText: "text-blue-600"
+                },
+                {
+                    title: "Saluran Testimoni", code: "TM", handle: "Channel WhatsApp",
+                    image: "ammore store.jpeg",
+                    note: "Bukti testimoni pelanggan setiap hari",
+                    url: "https://www.whatsapp.com/channel/0029VbDGseuChq6PPkXUKw2k",
+                    accentBg: "bg-pink-100", accentText: "text-pink-500"
+                }
+            ]
+        };
+
+        /* ================= HELPER ================= */
+        function esc(s) {
+            return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+        }
+
+        /* ================= STATUS BUKA/TUTUP (pakai jam WIB) ================= */
+        function updateStoreStatus() {
+            const badgeEl = document.getElementById('storeStatusBadge');
+            const dotEl = document.getElementById('storeStatusDot');
+            const textEl = document.getElementById('storeStatusText');
+            if (!badgeEl || !dotEl || !textEl) return;
+
+            const t = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Jakarta', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' });
+            const [h, m] = t.split(':').map(Number);
+            const nowMin = h * 60 + m;
+            const openMin = STORE_CONFIG.openHour * 60 + STORE_CONFIG.openMinute;
+            const closeMin = STORE_CONFIG.closeHour * 60 + STORE_CONFIG.closeMinute;
+            const isOpen = nowMin >= openMin && nowMin <= closeMin;
+
+            const base = "absolute bottom-1 right-1 bg-white px-2 py-0.5 rounded-full border shadow-sm text-[11px] font-heading font-bold flex items-center gap-1 ";
+            if (isOpen) {
+                textEl.textContent = "Open";
+                badgeEl.className = base + "border-baby-200 text-baby-600";
+                dotEl.className = "w-2 h-2 rounded-full bg-emerald-400 animate-ping";
+            } else {
+                textEl.textContent = "Closed";
+                badgeEl.className = base + "border-blush-200 text-blush-400";
+                dotEl.className = "w-2 h-2 rounded-full bg-rose-400";
+            }
+        }
+
+        /* ================= RENDER KONTEN ================= */
+        function cardHTML(item, title, buttonLabel, copyValue, copyMsg) {
+            return `
+                <div class="glass-card rounded-[1.75rem] p-5 flex flex-col justify-between hover:-translate-y-1.5 hover:border-baby-400 transition-all duration-300 group">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-12 h-12 rounded-2xl ${item.accentBg} ${item.accentText} font-heading font-bold text-sm flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform overflow-hidden">
+                                ${item.image
+                                    ? `<img src="${esc(encodeURI(item.image))}" alt="${esc(title)}" class="w-full h-full object-cover" onerror="this.replaceWith(document.createTextNode('${esc(item.code)}'))">`
+                                    : esc(item.code)}
+                            </span>
+                            <button type="button" data-copy="${esc(copyValue)}" data-msg="${esc(copyMsg)}"
+                                class="copy-btn p-2 rounded-xl bg-baby-50 hover:bg-baby-200 text-navy-600 hover:text-baby-700 transition-colors" title="Salin">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <h3 class="font-heading font-bold text-base text-navy-800">${esc(title)}</h3>
+                        <p class="font-heading font-bold text-sm text-baby-600 mt-0.5 truncate">${esc(item.handle)}</p>
+                        <p class="text-xs text-navy-400 mt-1.5 leading-relaxed">${esc(item.note)}</p>
+                    </div>
+                    <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-shimmer mt-4 w-full py-2.5 px-4 rounded-xl bg-baby-100 group-hover:bg-baby-500 text-baby-700 group-hover:text-white font-heading font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                        <span>${esc(buttonLabel)}</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>`;
+        }
+
+        function renderStoreContent() {
+            const C = STORE_CONFIG;
+            document.title = `${C.storeName} — Profil Bisnis & Kontak Resmi`;
+            document.getElementById('heroStoreName').textContent = C.storeName;
+            document.getElementById('footerStoreName').textContent = C.storeName;
+            document.getElementById('heroTagline').textContent = C.tagline;
+            document.getElementById('heroBannerSubtitle').textContent = C.bannerSubtitle;
+            document.getElementById('heroDescription').textContent = C.description;
+            document.getElementById('storeHoursText').textContent = C.operatingHours;
+
+            // Foto maskot custom, dengan fallback ke SVG bawaan jika file tidak ketemu
+            if (C.customMascotUrl && C.customMascotUrl.trim() !== "") {
+                const box = document.getElementById('mascotContainer');
+                const fallbackHTML = box.innerHTML;
+                const img = new Image();
+                img.alt = C.storeName;
+                img.className = "w-full h-full object-cover";
+                img.onload = () => { box.innerHTML = ""; box.appendChild(img); };
+                img.onerror = () => { box.innerHTML = fallbackHTML; };
+                img.src = encodeURI(C.customMascotUrl);
+            }
+
+            // Link WhatsApp
+            const waLink = `https://wa.me/${C.whatsappNumberRaw}?text=${encodeURIComponent('Halo Admin ' + C.storeName + ', aku mau tanya-tanya dong ♡')}`;
+            const cta = document.getElementById('heroPrimaryCta');
+            cta.href = waLink; cta.target = "_blank"; cta.rel = "noopener noreferrer";
+            document.getElementById('footerWaBtn').href = waLink;
+            document.getElementById('floatingWaBtn').href = waLink;
+            document.getElementById('quickWaNumberText').textContent = `Salin (${C.whatsappNumberDisplay})`;
+            document.getElementById('copyWaQuickBtn').addEventListener('click', () => {
+                copyTextToClipboard(C.whatsappNumberRaw, `Nomor WA ${C.whatsappNumberDisplay} berhasil disalin! ♡`);
+            });
+
+            // Badges
+            document.getElementById('heroBadgesContainer').innerHTML = C.badges.map(b => `
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-baby-100/90 border border-baby-200 text-xs font-heading font-bold text-baby-700 shadow-sm">
+                    <span class="text-blush-400">${esc(b.icon)}</span><span>${esc(b.text)}</span>
+                </span>`).join('');
+
+            // Sosial media & saluran
+            document.getElementById('socialsGrid').innerHTML = C.socials.map(s =>
+                cardHTML(s, s.platform, `Buka ${s.platform}`, s.copyValue, `${s.platform} (${s.copyValue}) berhasil disalin! ♡`)
+            ).join('');
+            document.getElementById('saluranGrid').innerHTML = C.saluran.map(s =>
+                cardHTML(s, s.title, 'Gabung Saluran', s.url, `Link ${s.title} berhasil disalin! ♡`)
+            ).join('');
+
+            // Tombol salin (event delegation, aman dari tanda kutip)
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', () => copyTextToClipboard(btn.dataset.copy, btn.dataset.msg));
+            });
+
+            updateStoreStatus();
+            setInterval(updateStoreStatus, 60000);
+            if (window.lucide) lucide.createIcons();
+        }
+
+        /* ================= SALIN + TOAST ================= */
+        let toastTimeout;
+        function copyTextToClipboard(text, message) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); showToast(message || 'Berhasil disalin! ♡'); }
+            catch (e) { showToast('Gagal menyalin teks.'); }
+            document.body.removeChild(ta);
+        }
+        function showToast(msg) {
+            const toast = document.getElementById('copyToast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 2600);
+        }
+
+        /* ================= SPARKLE MASKOT ================= */
+        function triggerMascotSparkle(e) {
+            showToast(`Halo cantik! Selamat datang di ${STORE_CONFIG.storeName} ♡`);
+            const symbols = ['✦', '♡', '✿', '✧'];
+            for (let i = 0; i < 8; i++) {
+                const sp = document.createElement('span');
+                sp.textContent = symbols[i % symbols.length];
+                Object.assign(sp.style, {
+                    position: 'fixed', left: e.clientX + 'px', top: e.clientY + 'px',
+                    pointerEvents: 'none', zIndex: '9999',
+                    fontSize: (14 + Math.random() * 10) + 'px',
+                    color: i % 2 === 0 ? '#6BB5FF' : '#FF8FB8',
+                    transition: 'all 0.85s cubic-bezier(0.16, 1, 0.3, 1)'
+                });
+                document.body.appendChild(sp);
+                const a = (Math.PI * 2 * i) / 8, d = 45 + Math.random() * 35;
+                requestAnimationFrame(() => {
+                    sp.style.transform = `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d - 20}px) scale(0.4)`;
+                    sp.style.opacity = '0';
+                });
+                setTimeout(() => sp.remove(), 900);
+            }
+        }
+
+        /* ================= PARTIKEL LATAR ================= */
+        function initAmbientCanvas() {
+            const canvas = document.getElementById('ambientCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height; const particles = [];
+            function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
+            window.addEventListener('resize', resize); resize();
+
+            const shapes = ['circle', 'sparkle', 'heart'];
+            const colors = ['rgba(107,181,255,0.35)', 'rgba(138,196,255,0.40)', 'rgba(255,183,213,0.38)', 'rgba(255,255,255,0.75)'];
+            const count = Math.min(34, Math.floor(width / 32));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * width, y: Math.random() * height,
+                    size: 4 + Math.random() * 8,
+                    speedY: 0.25 + Math.random() * 0.55,
+                    speedX: (Math.random() - 0.5) * 0.35,
+                    shape: shapes[Math.floor(Math.random() * shapes.length)],
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    angle: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 0.02
+                });
+            }
+            function drawSparkle(x, y, r, color) {
+                ctx.fillStyle = color; ctx.beginPath();
+                ctx.moveTo(x, y - r);
+                ctx.quadraticCurveTo(x, y, x + r, y);
+                ctx.quadraticCurveTo(x, y, x, y + r);
+                ctx.quadraticCurveTo(x, y, x - r, y);
+                ctx.quadraticCurveTo(x, y, x, y - r);
+                ctx.fill();
+            }
+            function drawHeart(x, y, size, color) {
+                ctx.fillStyle = color; ctx.beginPath();
+                const t = size * 0.3;
+                ctx.moveTo(x, y + t);
+                ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + t);
+                ctx.bezierCurveTo(x - size / 2, y + (size + t) / 2, x, y + (size + t) / 1.4, x, y + size);
+                ctx.bezierCurveTo(x, y + (size + t) / 1.4, x + size / 2, y + (size + t) / 2, x + size / 2, y + t);
+                ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + t);
+                ctx.fill();
+            }
+            (function frame() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.y -= p.speedY; p.x += p.speedX + Math.sin(p.angle) * 0.25; p.angle += p.spin;
+                    if (p.y < -20) { p.y = height + 20; p.x = Math.random() * width; }
+                    if (p.shape === 'circle') { ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 0.6, 0, Math.PI * 2); ctx.fill(); }
+                    else if (p.shape === 'sparkle') drawSparkle(p.x, p.y, p.size * 1.1, p.color);
+                    else drawHeart(p.x, p.y, p.size * 1.3, p.color);
+                });
+                requestAnimationFrame(frame);
+            })();
+        }
+
+        /* ================= MENU MOBILE & SCROLL REVEAL ================= */
+        function initInteractions() {
+            const btn = document.getElementById('mobileMenuBtn');
+            const drawer = document.getElementById('mobileMenuDrawer');
+            btn.addEventListener('click', () => drawer.classList.toggle('hidden'));
+            document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => drawer.classList.add('hidden')));
+
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('is-visible'); });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal-up').forEach(el => obs.observe(el));
+        }
+
+        /* ================= MARQUEE: bergerak terus + ngebut saat scroll ================= */
+        function initMarquee() {
+            const state = [...document.querySelectorAll('.marquee-track')].map(el => ({ el, dir: +el.dataset.dir || -1, x: 0, w: 0 }));
+
+            function measure() {
+                state.forEach(s => {
+                    s.w = s.el.scrollWidth / 4;            // lebar 1 set teks (ada 4 salinan)
+                    if (s.dir > 0 && s.x === 0) s.x = -s.w; // baris arah kanan mulai dari kiri
+                });
+            }
+            measure();
+            window.addEventListener('resize', measure);
+            window.addEventListener('load', measure);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+            let lastY = window.scrollY, boost = 0;
+            window.addEventListener('scroll', () => {
+                boost += Math.abs(window.scrollY - lastY) * 0.15;
+                lastY = window.scrollY;
+            }, { passive: true });
+
+            (function loop() {
+                boost = Math.min(boost, 30) * 0.92;
+                state.forEach(s => {
+                    if (!s.w) return;
+                    s.x += s.dir * (0.8 + boost);
+                    if (s.dir < 0 && s.x <= -s.w) s.x += s.w;
+                    if (s.dir > 0 && s.x >= 0) s.x -= s.w;
+                    s.el.style.transform = `translate3d(${s.x.toFixed(1)}px,0,0)`;
+                });
+                requestAnimationFrame(loop);
+            })();
+        }
+
+        /* ================= PESAWAT KERTAS MENGIKUTI SCROLL ================= */
+        function initPlane() {
+            const plane = document.getElementById('scroll-plane');
+            if (!plane) return;
+
+            const getY = () => window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+            let prevY = getY();
+            let velocity = 0;
+
+            let x = window.innerWidth * 0.12;
+            let y = window.innerHeight * 0.35;
+            let vx = 0, vy = 0, angle = 20, time = 0;
+
+            window.addEventListener('scroll', () => {
+                const nowY = getY();
+                velocity += (nowY - prevY) * 0.65;
+                prevY = nowY;
+                velocity = Math.max(-45, Math.min(45, velocity));
+            }, { passive: true });
+
+            (function animate() {
+                time += 0.035;
+                const vw = window.innerWidth || 1200;
+                const vh = window.innerHeight || 800;
+
+                const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+                const ratio = Math.min(1, Math.max(0, prevY / maxScroll));
+
+                // target: melintas kiri -> kanan sesuai progres scroll, melayang naik-turun
+                const targetX = 40 + ratio * Math.max(180, vw - 220);
+                const targetY = vh * 0.35 + Math.sin(time * 1.4) * 28 + Math.max(-140, Math.min(220, velocity * 4.2));
+
+                const desVx = (targetX - x) * 0.08 + velocity * 1.35;
+                const desVy = (targetY - y) * 0.08 + velocity * 0.9;
+
+                vx = vx * 0.82 + desVx * 0.18;
+                vy = vy * 0.82 + desVy * 0.18;
+                x += vx; y += vy;
+
+                x = Math.max(-40, Math.min(vw - 80, x));
+                y = Math.max(70, Math.min(vh - 100, y));
+
+                velocity *= 0.88;
+
+                // hidung pesawat mengikuti arah gerak
+                const speed = Math.hypot(vx, vy);
+                if (speed > 0.35) {
+                    const moveDeg = Math.atan2(vy, vx) * 180 / Math.PI;
+                    const target = moveDeg + 20;
+                    const diff = ((target - angle + 540) % 360) - 180;
+                    angle += diff * 0.12;
+                } else {
+                    const idle = -18 + Math.sin(time) * 8;
+                    const diff = ((idle - angle + 540) % 360) - 180;
+                    angle += diff * 0.06;
+                }
+
+                plane.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg)`;
+                requestAnimationFrame(animate);
+            })();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderStoreContent();
+            initAmbientCanvas();
+            initInteractions();
+            initMarquee();
+            initPlane();
+        });
+    </script>
+</body>
+</html>
