@@ -66,7 +66,7 @@
 
         /* ============ PESAWAT KERTAS ============ */
         .scroll-plane {
-            position: fixed;
+            position: absolute;
             left: 0;
             top: 0;
             width: 56px;
@@ -158,15 +158,31 @@
         </div>
     </div>
 
-    <!-- ===== PESAWAT KERTAS ===== -->
-    <div id="scroll-plane" class="scroll-plane" aria-hidden="true">
+    <!-- ===== JALUR + PESAWAT ===== -->
+<div id="flight" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:60;overflow:hidden;">
+    <svg id="flightSvg" style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;">
+        <defs>
+            <mask id="trailMask" maskUnits="userSpaceOnUse" x="-100" y="0" width="5000" height="100000">
+                <path id="maskPath" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+            </mask>
+        </defs>
+        <!-- garis penuh (samar) -->
+        <path id="flightPathFaint" fill="none" stroke="#2B4257" stroke-opacity="0.18"
+              stroke-width="2" stroke-dasharray="4 10" stroke-linecap="round"/>
+        <!-- garis yang sudah dilewati (lebih tegas) -->
+        <path id="flightPath" fill="none" stroke="#2B4257" stroke-opacity="0.65"
+              stroke-width="2" stroke-dasharray="4 10" stroke-linecap="round" mask="url(#trailMask)"/>
+    </svg>
+
+    <div id="scroll-plane" class="scroll-plane">
         <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
             <polygon points="6,32 58,10 42,54 31,37" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
             <polygon points="31,37 58,10 42,54" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
             <line x1="6" y1="32" x2="31" y2="37" stroke="#1e293b" stroke-width="2.5"/>
         </svg>
     </div>
-
+</div>
+    
     <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
 
     <!-- Toast -->
@@ -787,67 +803,80 @@
             })();
         }
 
-        /* ================= PESAWAT KERTAS MENGIKUTI SCROLL ================= */
-        function initPlane() {
-            const plane = document.getElementById('scroll-plane');
-            if (!plane) return;
+       function initPlane() {
+    const plane   = document.getElementById('scroll-plane');
+    const faint   = document.getElementById('flightPathFaint');
+    const solid   = document.getElementById('flightPath');
+    const maskP   = document.getElementById('maskPath');
+    const flight  = document.getElementById('flight');
+    if (!plane || !faint || !solid || !maskP) return;
 
-            const getY = () => window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
-            let prevY = getY();
-            let velocity = 0;
+    const ANGLE_OFFSET = 20;   // kalau hidung pesawat miring dari garis, ubah angka ini
+    const HALF = 28;           // setengah ukuran pesawat (56px) supaya titik pusat pas di garis
 
-            let x = window.innerWidth * 0.12;
-            let y = window.innerHeight * 0.35;
-            let vx = 0, vy = 0, angle = 20, time = 0;
+    let L = 1, docH = 0;
+    let current = 0;           // posisi pesawat di sepanjang garis (px)
 
-            window.addEventListener('scroll', () => {
-                const nowY = getY();
-                velocity += (nowY - prevY) * 0.65;
-                prevY = nowY;
-                velocity = Math.max(-45, Math.min(45, velocity));
-            }, { passive: true });
+    // Bangun jalur zig-zag halus dari atas sampai bawah halaman
+    function buildPath() {
+        const W = document.documentElement.clientWidth;
+        const H = Math.max(document.documentElement.scrollHeight, window.innerHeight * 2);
+        docH = H;
 
-            (function animate() {
-                time += 0.035;
-                const vw = window.innerWidth || 1200;
-                const vh = window.innerHeight || 800;
+        const padX = Math.min(90, W * 0.12);
+        const top = 170, bottom = H - 140;
+        const steps = Math.max(2, Math.round((bottom - top) / 650));
 
-                const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-                const ratio = Math.min(1, Math.max(0, prevY / maxScroll));
-
-                // target: melintas kiri -> kanan sesuai progres scroll, melayang naik-turun
-                const targetX = 40 + ratio * Math.max(180, vw - 220);
-                const targetY = vh * 0.35 + Math.sin(time * 1.4) * 28 + Math.max(-140, Math.min(220, velocity * 4.2));
-
-                const desVx = (targetX - x) * 0.08 + velocity * 1.35;
-                const desVy = (targetY - y) * 0.08 + velocity * 0.9;
-
-                vx = vx * 0.82 + desVx * 0.18;
-                vy = vy * 0.82 + desVy * 0.18;
-                x += vx; y += vy;
-
-                x = Math.max(-40, Math.min(vw - 80, x));
-                y = Math.max(70, Math.min(vh - 100, y));
-
-                velocity *= 0.88;
-
-                // hidung pesawat mengikuti arah gerak
-                const speed = Math.hypot(vx, vy);
-                if (speed > 0.35) {
-                    const moveDeg = Math.atan2(vy, vx) * 180 / Math.PI;
-                    const target = moveDeg + 20;
-                    const diff = ((target - angle + 540) % 360) - 180;
-                    angle += diff * 0.12;
-                } else {
-                    const idle = -18 + Math.sin(time) * 8;
-                    const diff = ((idle - angle + 540) % 360) - 180;
-                    angle += diff * 0.06;
-                }
-
-                plane.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg)`;
-                requestAnimationFrame(animate);
-            })();
+        let d = `M ${padX} ${top}`;
+        let px = padX, py = top;
+        for (let i = 1; i <= steps; i++) {
+            const x = (i % 2) ? W - padX : padX;
+            const y = top + (bottom - top) * (i / steps);
+            const my = (py + y) / 2;
+            d += ` C ${px} ${my}, ${x} ${my}, ${x} ${y}`;   // kurva S yang mulus
+            px = x; py = y;
         }
+        [faint, solid, maskP].forEach(p => p.setAttribute('d', d));
+        L = faint.getTotalLength();
+        maskP.style.strokeDasharray = `${current} ${L}`;
+        flight.style.height = H + 'px';
+    }
+
+    function targetLength() {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, (window.scrollY || 0) / maxScroll));
+        return ratio * L;
+    }
+
+    buildPath();
+    current = targetLength();
+    window.addEventListener('resize', buildPath);
+    window.addEventListener('load', buildPath);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildPath);
+    // kalau tinggi halaman berubah (gambar/kartu selesai render), jalur dihitung ulang
+    new ResizeObserver(() => {
+        if (document.documentElement.scrollHeight !== docH) buildPath();
+    }).observe(document.body);
+
+    (function animate() {
+        // gerak halus menuju target (efek inersia)
+        current += (targetLength() - current) * 0.08;
+
+        // titik di garis + arah garis di titik itu
+        const p1 = faint.getPointAtLength(current);
+        const p2 = faint.getPointAtLength(Math.min(L, current + 2));
+        const p0 = faint.getPointAtLength(Math.max(0, current - 2));
+        const angle = Math.atan2(p2.y - p0.y, p2.x - p0.x) * 180 / Math.PI + ANGLE_OFFSET;
+
+        plane.style.transform =
+            `translate3d(${(p1.x - HALF).toFixed(1)}px, ${(p1.y - HALF).toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg)`;
+
+        // tampilkan garis tegas hanya sampai posisi pesawat
+        maskP.style.strokeDasharray = `${current.toFixed(1)} ${L}`;
+
+        requestAnimationFrame(animate);
+    })();
+}
 
         window.addEventListener('DOMContentLoaded', () => {
             renderStoreContent();
