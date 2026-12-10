@@ -584,7 +584,7 @@ main, footer {
                         <div class="flex items-center justify-between mb-3">
                             <span class="w-12 h-12 rounded-2xl ${item.accentBg} ${item.accentText} font-heading font-bold text-sm flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform overflow-hidden">
                                 ${item.image
-                                    ? `<img src="ammore store.jpeg" alt="ammora store" class="w-full h-full object-cover" onerror="this.replaceWith(document.createTextNode('${esc(item.code)}'))">`
+                                    ? `<img src="${esc(encodeURI(item.image))}" alt="${esc(title)}" class="w-full h-full object-cover" onerror="this.replaceWith(document.createTextNode('${esc(item.code)}'))">`
                                     : esc(item.code)}
                             </span>
                             <button type="button" data-copy="${esc(copyValue)}" data-msg="${esc(copyMsg)}"
