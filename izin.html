@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icaaya Store — Profil Bisnis & Kontak Resmi</title>
+    
+    <!-- Google Fonts: Quicksand (Heading Bulat & Lucu), Plus Jakarta Sans (Teks Bersih), Pacifico (Script Welcome) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Konfigurasi Tailwind Custom Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Quicksand', 'sans-serif'],
+                        body: ['Plus Jakarta Sans', 'sans-serif'],
+                        script: ['Pacifico', 'cursive'],
+                    },
+                    colors: {
+                        baby: {
+                            50: '#F5FAFF',
+                            100: '#EFF7FF',
+                            200: '#D6EAFF',
+                            300: '#B5DAFF',
+                            400: '#8AC4FF',
+                            500: '#6BB5FF',
+                            600: '#4A9DEC',
+                            700: '#2E7CC9',
+                        },
+                        navy: {
+                            800: '#2B4257',
+                            600: '#506B84',
+                            400: '#6C869E',
+                        },
+                        blush: {
+                            100: '#FFF0F6',
+                            200: '#FFD6E7',
+                            300: '#FFB7D5',
+                            400: '#FF8FB8',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(107, 181, 255, 0.16)',
+                        'card': '0 8px 24px -4px rgba(74, 157, 236, 0.10)',
+                        'glow': '0 0 20px rgba(107, 181, 255, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Keyframe Animations */
+        body {
+            background-color: #E8F4FF;
+            color: #2B4257;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Latar Belakang Langit Anime Pastel Biru Bergerak */
+        .anime-sky-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+        background: linear-gradient(160deg, #FFD6E7 0%, #FFF0F6 35%, #E3F8E9 70%, #B8EBC8 100%);
+        }
+
+        .anime-sun-halo {
+            position: absolute;
+            top: 6%;
+            right: 10%;
+            width: 170px;
+            height: 170px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 236, 245, 0.55) 45%, rgba(181, 218, 255, 0) 75%);
+            animation: sunPulse 6s ease-in-out infinite;
+        }
+
+        .anime-cloud-band {
+            position: absolute;
+            left: 0;
+            width: 200%;
+            height: 170px;
+            background-repeat: repeat-x;
+            background-size: 520px 170px;
+            opacity: 0.72;
+        }
+
+        .anime-cloud-band.back-clouds {
+            bottom: 14%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 170'%3E%3Cpath fill='%23FFFFFF' d='M45 135h430c18 0 32-13 32-30 0-16-12-29-27-30-5-22-25-38-49-38-6 0-12 1-17 3-9-18-28-30-50-30-31 0-56 25-56 56v3c-6-3-13-5-20-5-20 0-37 14-41 33-5-2-10-3-16-3-19 0-35 14-37 33H45c-15 0-27 12-27 27s12 27 27 27z'/%3E%3C/svg%3E");
+            animation: cloudDriftSlow 46s linear infinite;
+        }
+
+        .anime-cloud-band.front-clouds {
+            bottom: -18px;
+            height: 145px;
+            background-size: 460px 145px;
+            opacity: 0.92;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 460 145'%3E%3Cpath fill='%23F7FBFF' d='M0 145V98c14-12 34-14 50-5 9-22 31-36 56-36 22 0 42 12 52 30 8-5 18-8 28-8 27 0 50 20 53 46 11-6 25-7 37-2 11-23 35-38 62-38 34 0 62 24 67 57 16 1 29 14 29 30v10H0z'/%3E%3C/svg%3E");
+            animation: cloudDriftFast 28s linear infinite;
+        }
+
+        @keyframes sunPulse {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.12); opacity: 1; }
+        }
+
+        @keyframes cloudDriftSlow {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-520px); }
+        }
+
+        @keyframes cloudDriftFast {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-460px); }
+        }
+
+        /* Pola Kotak-kotak Gingham Halus ala Aesthetic Jepang */
+        .gingham-bg {
+            background-color: #E3F2FF;
+            background-image: 
+                linear-gradient(90deg, rgba(255, 255, 255, 0.55) 50%, transparent 50%),
+                linear-gradient(rgba(255, 255, 255, 0.55) 50%, transparent 50%);
+            background-size: 28px 28px;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid #D6EAFF;
+            box-shadow: 0 10px 30px -6px rgba(74, 157, 236, 0.12);
+        }
+
+        /* Animasi Melayang Lembut (Floating) */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(7px) rotate(-2deg); }
+        }
+        @keyframes pulseSparkle {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+            50% { transform: scale(1.25) rotate(15deg); opacity: 1; }
+        }
+        @keyframes wiggleMascot {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-5deg) scale(1.04); }
+            75% { transform: rotate(5deg) scale(1.04); }
+        }
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-120%) skewX(-20deg); }
+            100% { transform: translateX(220%) skewX(-20deg); }
+        }
+        /* Animasi Bicara Bergaya GIF pada Maskot */
+        @keyframes gifBob {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            25% { transform: translateY(-4px) scale(1.03, 0.98); }
+            50% { transform: translateY(1px) scale(0.98, 1.03); }
+            75% { transform: translateY(-3px) scale(1.02, 0.99); }
+        }
+        @keyframes mouthTalk {
+            0%, 100% { ry: 2px; rx: 5px; }
+            25% { ry: 7px; rx: 6px; }
+            50% { ry: 3px; rx: 7px; }
+            75% { ry: 6px; rx: 5px; }
+        }
+
+        .animate-float { animation: floatSlow 4.5s ease-in-out infinite; }
+        .animate-float-delay { animation: floatReverse 5.2s ease-in-out infinite; }
+        .animate-sparkle { animation: pulseSparkle 2.8s ease-in-out infinite; }
+
+        .is-talking .gif-character-body {
+            animation: gifBob 0.36s steps(2, end) infinite;
+        }
+        .is-talking .gif-mouth-open {
+            animation: mouthTalk 0.24s steps(2, end) infinite;
+            opacity: 1 !important;
+        }
+        .is-talking .gif-mouth-idle {
+            opacity: 0 !important;
+        }
+        
+        .mascot-wrapper:hover .mascot-avatar {
+            animation: wiggleMascot 0.65s ease-in-out;
+        }
+
+        /* Tombol dengan Kilauan Cahaya (Shimmer) */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: translateX(-120%) skewX(-20deg);
+            transition: none;
+        }
+        .btn-shimmer:hover::after {
+            animation: shimmerSweep 0.85s ease-in-out;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar Pastel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EFF7FF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B5DAFF;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6BB5FF;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-baby-200 selection:text-navy-800">
+
+    <!-- Latar Belakang Langit Anime Pastel Biru Bergerak -->
+    <div id="animeSkyBackdrop" class="anime-sky-backdrop" aria-hidden="true">
+        <div class="anime-sun-halo"></div>
+        <div class="anime-cloud-band back-clouds"></div>
+        <div class="anime-cloud-band front-clouds"></div>
+    </div>
+
+    
+    <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <div id="entryGateOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-baby-100/80 backdrop-blur-md transition-opacity duration-300">
+        <div class="glass-card w-full max-w-md rounded-[2rem] p-6 sm:p-7 shadow-soft relative border-2 border-baby-300">
+            <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-baby-100 border border-baby-200 text-[11px] font-heading font-bold text-baby-700">
+                    <span>✦</span> Izin Masuk Toko <span>♡</span>
+                </span>
+                <span class="text-[11px] font-heading font-bold text-blush-400 bg-blush-100 px-2.5 py-0.5 rounded-full">
+                    Server Log Aktif
+                </span>
+            </div>
+
+            <div class="text-center mb-5">
+                <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-tr from-baby-500 to-blush-300 p-1 shadow-sm mb-2.5">
+                    <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-2xl select-none">
+                        🎀
+                    </div>
+                </div>
+                <h2 id="gateTitle" class="font-heading font-bold text-xl sm:text-2xl text-navy-800">
+                    Masuk ke ammora store
+                </h2>
+                <p id="gateSubtitle" class="text-xs sm:text-sm text-navy-600 mt-1 leading-relaxed">
+                    Masukkan email & password terlebih dahulu. Data aksesmu akan tercatat ke server sebelum membuka toko ♡
+                </p>
+            </div>
+
+            <form id="entryGateForm" class="space-y-3.5">
+                <div>
+                    <label for="gateEmailInput" class="block text-xs font-heading font-bold text-navy-800 mb-1">
+                        Email
+                    </label>
+                    <input id="gateEmailInput" type="email" required placeholder="nama@email.com"
+                        class="w-full px-4 py-2.5 rounded-2xl bg-white/95 border border-baby-300 focus:border-baby-500 focus:outline-none text-sm text-navy-800 placeholder:text-navy-400/70">
+                </div>
+
+                <div>
+                    <label for="gatePasswordInput" class="block text-xs font-heading font-bold text-navy-800 mb-1">
+                        Password
+                    </label>
+                    <div class="relative">
+                        <input id="gatePasswordInput" type="password" required minlength="4" placeholder="Masukkan password"
+                            class="w-full px-4 py-2.5 pr-11 rounded-2xl bg-white/95 border border-baby-300 focus:border-baby-500 focus:outline-none text-sm text-navy-800 placeholder:text-navy-400/70">
+                        <button id="toggleGatePasswordBtn" type="button" aria-label="Tampilkan atau sembunyikan password"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-navy-400 hover:text-baby-600 p-1">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="gateStatusMessage" class="hidden text-xs font-medium rounded-xl px-3 py-2 bg-baby-50 border border-baby-200 text-baby-700"></p>
+
+                <button id="gateSubmitBtn" type="submit"
+                    class="btn-shimmer w-full py-3 px-5 rounded-2xl bg-gradient-to-r from-baby-500 to-baby-600 hover:from-baby-600 hover:to-baby-700 text-white font-heading font-bold text-sm shadow-soft flex items-center justify-center gap-2 transition-all">
+                    <i data-lucide="key-round" class="w-4 h-4"></i>
+                    <span>Kirim Izin & Masuk Toko ♡</span>
+                </button>
+            </form>
+
+            <div class="mt-4 pt-3.5 border-t border-baby-200/80 flex items-center justify-between text-[11px] text-navy-400">
+                <span id="gateEndpointLabel">Mode: Server Log Lokal (Siap Webhook)</span>
+                <span class="font-heading font-bold text-baby-600">✦ Pastel Edition</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifikasi Salin Kontak -->
+    <div id="copyToast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
+        <div class="bg-white/95 backdrop-blur-md border-2 border-baby-300 text-navy-800 px-5 py-2.5 rounded-full shadow-glow flex items-center gap-2.5 text-sm font-heading font-bold">
+            <span class="w-6 h-6 rounded-full bg-blush-100 text-blush-400 flex items-center justify-center text-xs">♡</span>
+            <span id="toastMessage">Berhasil disalin ke clipboard!</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. STICKY GLASSMORPHIC NAVBAR                                         -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 px-4 pt-3 pb-2">
+        <nav class="max-w-4xl mx-auto glass-card rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between transition-all">
+            <!-- Brand Logo -->
+            <a href="#home" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-baby-600 to-baby-400 flex items-center justify-center text-white shadow-sm group-hover:scale-110 transition-transform">
+                    <span class="text-sm">✦</span>
+                </div>
+                <span id="navStoreName" class="font-heading font-bold text-lg tracking-tight text-navy-800">
+                    ammora<span class="text-baby-600">store</span>
+                </span>
+            </a>
+
+            <!-- Desktop Menu Links -->
+            <div class="hidden md:flex items-center gap-1 text-xs font-heading font-bold uppercase tracking-wider text-navy-600">
+                <a href="#home" class="px-3.5 py-2 rounded-full hover:bg-baby-100 hover:text-baby-600 transition-colors">Home</a>
+                <a href="#tentang" class="px-3.5 py-2 rounded-full hover:bg-baby-100 hover:text-baby-600 transition-colors">Tentang Toko</a>
+                <a href="#sosmed" class="px-3.5 py-2 rounded-full hover:bg-baby-100 hover:text-baby-600 transition-colors">Sosial Media</a>
+                <a href="#komunitas" class="px-3.5 py-2 rounded-full hover:bg-baby-100 hover:text-baby-600 transition-colors">Grup & Saluran</a>
+                <a href="#kontak" class="px-3.5 py-2 rounded-full bg-baby-500 text-white hover:bg-baby-600 shadow-sm transition-all ml-1">Kontak</a>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2 rounded-full bg-baby-100 text-baby-600 hover:bg-baby-200 transition-colors">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </nav>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobileMenuDrawer" class="hidden md:hidden max-w-4xl mx-auto mt-2 glass-card rounded-3xl p-4 shadow-soft">
+            <div class="flex flex-col gap-1.5 font-heading font-bold text-sm text-navy-800">
+                <a href="#home" class="mobile-link px-4 py-2.5 rounded-2xl hover:bg-baby-100 hover:text-baby-600 flex items-center justify-between">
+                    <span>Home</span><span class="text-baby-400">✦</span>
+                </a>
+                <a href="#tentang" class="mobile-link px-4 py-2.5 rounded-2xl hover:bg-baby-100 hover:text-baby-600 flex items-center justify-between">
+                    <span>Tentang Toko</span><span class="text-blush-300">♡</span>
+                </a>
+                <a href="#sosmed" class="mobile-link px-4 py-2.5 rounded-2xl hover:bg-baby-100 hover:text-baby-600 flex items-center justify-between">
+                    <span>Sosial Media</span><span class="text-baby-400">✦</span>
+                </a>
+                <a href="#komunitas" class="mobile-link px-4 py-2.5 rounded-2xl hover:bg-baby-100 hover:text-baby-600 flex items-center justify-between">
+                    <span>Grup & Saluran</span><span class="text-blush-300">♡</span>
+                </a>
+                <a href="#kontak" class="mobile-link mt-1 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-baby-500 to-baby-600 text-white text-center shadow-sm">
+                    Hubungi Admin Sekarang ♡
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN CONTENT CONTAINER                                                -->
+    <!-- ===================================================================== -->
+    <main id="storeMainContent" class="relative z-10 max-w-4xl mx-auto px-4 pt-3 pb-20 space-y-8 sm:space-y-10">
+
+        <!-- ================================================================= -->
+        <!-- 2. HERO WELCOME BANNER CARD (Terinspirasi Icaaya Store Top-Left)   -->
+        <!-- ================================================================= -->
+        <section id="home" class="reveal-up">
+            <div id="heroCard" class="glass-card rounded-[2rem] overflow-hidden shadow-soft relative">
+                
+                <!-- Banner Ilustrasi Atas (Gingham Pastel Blue + Awan + Pita Coquette) -->
+                <div class="gingham-bg relative h-48 sm:h-60 w-full overflow-hidden border-b border-baby-200 flex flex-col items-center justify-center px-4 select-none">
+                    
+                    <!-- Dekorasi Pita Coquette Kiri Atas -->
+                    <div class="absolute top-3 left-4 sm:top-5 sm:left-7 animate-float">
+                        <svg width="48" height="36" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 24C22 10 6 8 6 20C6 32 22 28 32 24Z" fill="#8AC4FF" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <path d="M32 24C42 10 58 8 58 20C58 32 42 28 32 24Z" fill="#8AC4FF" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <path d="M28 26L18 44L25 41L31 28" fill="#6BB5FF" stroke="#FFFFFF" stroke-width="2"/>
+                            <path d="M36 26L46 44L39 41L33 28" fill="#6BB5FF" stroke="#FFFFFF" stroke-width="2"/>
+                            <circle cx="32" cy="24" r="6" fill="#FFB7D5" stroke="#FFFFFF" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+
+                    <!-- Dekorasi Pita Coquette Kanan Atas -->
+                    <div class="absolute top-4 right-5 sm:top-6 sm:right-8 animate-float-delay">
+                        <svg width="44" height="34" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 24C22 10 6 8 6 20C6 32 22 28 32 24Z" fill="#FFB7D5" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <path d="M32 24C42 10 58 8 58 20C58 32 42 28 32 24Z" fill="#FFB7D5" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <circle cx="32" cy="24" r="5.5" fill="#8AC4FF" stroke="#FFFFFF" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+
+                    <!-- Dekorasi Awan Melayang Kiri & Kanan -->
+                    <div class="hidden sm:block absolute bottom-8 left-12 animate-float-delay opacity-90">
+                        <svg width="74" height="40" viewBox="0 0 74 40" fill="none">
+                            <path d="M18 36H58C65.732 36 72 29.732 72 22C72 14.66 66.353 8.64 59.16 8.05C56.39 3.24 51.18 0 45.2 0C37.24 0 30.61 5.71 29.18 13.26C27.49 12.45 25.6 12 23.6 12C16.64 12 11 17.64 11 24.6C11 25.12 11.03 25.63 11.09 26.13C5.93 27.15 2 31.69 2 37.1C2 37.4 2.02 37.7 2.05 38H18V36Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="hidden sm:block absolute bottom-10 right-12 animate-float opacity-90">
+                        <svg width="68" height="36" viewBox="0 0 74 40" fill="none">
+                            <path d="M18 36H58C65.732 36 72 29.732 72 22C72 14.66 66.353 8.64 59.16 8.05C56.39 3.24 51.18 0 45.2 0C37.24 0 30.61 5.71 29.18 13.26C27.49 12.45 25.6 12 23.6 12C16.64 12 11 17.64 11 24.6C11 25.12 11.03 25.63 11.09 26.13C5.93 27.15 2 31.69 2 37.1C2 37.4 2.02 37.7 2.05 38H18V36Z" fill="white"/>
+                        </svg>
+                    </div>
+
+                    <!-- Sparkles Bintang Kecil -->
+                    <span class="absolute top-12 left-1/4 text-baby-600 text-lg animate-sparkle">✦</span>
+                    <span class="absolute bottom-12 right-1/4 text-blush-400 text-base animate-sparkle" style="animation-delay: 1s;">♡</span>
+                    <span class="absolute top-9 right-1/3 text-white text-xl drop-shadow animate-sparkle" style="animation-delay: 0.5s;">✦</span>
+
+                    <!-- Teks Utama Banner (Welcome to...) -->
+                    <div class="text-center z-10 -mt-3 sm:-mt-2">
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-white/80 text-baby-600 font-heading font-bold text-[11px] tracking-widest uppercase mb-1.5 shadow-sm">
+                            ✦ Official Business Profile ✦
+                        </span>
+                        <h2 class="font-script text-3xl sm:text-5xl text-white tracking-wide" style="text-shadow: 0 3px 0 #6BB5FF, 0 6px 16px rgba(74, 157, 236, 0.45);">
+                            Welcome to...
+                        </h2>
+                        <p id="heroBannerSubtitle" class="mt-1.5 font-heading font-bold text-xs sm:text-sm text-navy-800 bg-white/85 backdrop-blur-sm px-4 py-1 rounded-full inline-block shadow-sm">
+                            profile bisnis & info kontak resmi ♡
+                        </p>
+                    </div>
+
+                    <!-- Gelombang Awan Putih di Bagian Bawah Banner -->
+                    <svg class="absolute bottom-0 left-0 w-full h-6 sm:h-8 text-white fill-current" viewBox="0 0 1200 60" preserveAspectRatio="none">
+                        <path d="M0,60 L0,30 Q75,0 150,30 T300,30 T450,30 T600,30 T750,30 T900,30 T1050,30 T1200,30 L1200,60 Z" opacity="0.95"></path>
+                    </svg>
+                </div>
+
+                <!-- Konten Profil Bawah Banner -->
+                <div class="px-5 sm:px-8 pb-7 pt-2 relative bg-white/90">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        
+                        <!-- Avatar Maskot Chibi + Nama Toko -->
+                        <div class="flex flex-col sm:flex-row items-center sm:items-end gap-4 text-center sm:text-left -mt-14 sm:-mt-16 z-20">
+                            <!-- Bingkai Foto / Ilustrasi Chibi Mascot Bergaya GIF yang Bisa Bicara -->
+                            <div id="mascotSpeechHost" class="mascot-wrapper relative group cursor-pointer" title="Klik maskot agar berbicara! ♡" onclick="triggerMascotSpeech(event)">
+                                <!-- Balon Bicara Maskot -->
+                                <div id="mascotSpeechBubble" class="hidden sm:block sm:opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute -top-12 left-1/2 -translate-x-1/2 sm:left-full sm:translate-x-2 sm:top-3 w-max max-w-[220px] bg-white border-2 border-baby-300 text-navy-800 px-3 py-1.5 rounded-2xl shadow-soft text-[11px] font-heading font-bold z-30 pointer-events-none">
+                                    <span id="mascotSpeechText">Haii cantik! Klik aku buat ngobrol ♡</span>
+                                </div>
+                                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1.5 bg-gradient-to-tr from-baby-500 via-blush-300 to-baby-300 shadow-soft">
+                                    <div id="mascotContainer" class="mascot-avatar w-full h-full rounded-full bg-baby-100 overflow-hidden flex items-center justify-center relative border-2 border-white">
+                                        <!-- Ilustrasi SVG Chibi Mascot Bergaya GIF dengan Mulut Beranimasi -->
+                                        <svg viewBox="0 0 200 200" class="gif-character-body w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                            <!-- Background Soft Sky -->
+                                            <rect width="200" height="200" fill="#E6F3FF"/>
+                                            <circle cx="100" cy="100" r="85" fill="#F5FAFF"/>
+                                            <!-- Telinga Kucing Pita -->
+                                            <path d="M52 72 L42 32 L78 52 Z" fill="#FFFFFF" stroke="#6BB5FF" stroke-width="4" stroke-linejoin="round"/>
+                                            <path d="M54 66 L48 42 L70 54 Z" fill="#FFB7D5"/>
+                                            <path d="M148 72 L158 32 L122 52 Z" fill="#FFFFFF" stroke="#6BB5FF" stroke-width="4" stroke-linejoin="round"/>
+                                            <path d="M146 66 L152 42 L130 54 Z" fill="#FFB7D5"/>
+                                            <!-- Rambut Belakang Pastel Blue -->
+                                            <path d="M42 105 C36 145 48 175 68 182 L132 182 C152 175 164 145 158 105 C154 62 130 44 100 44 C70 44 46 62 42 105 Z" fill="#A6D4FF"/>
+                                            <!-- Baju Kerah Sailor Cute -->
+                                            <path d="M56 185 C60 156 78 146 100 146 C122 146 140 156 144 185 Z" fill="#FFFFFF" stroke="#6BB5FF" stroke-width="3"/>
+                                            <path d="M76 148 L100 172 L124 148" fill="#8AC4FF"/>
+                                            <!-- Pita Pink di Kerah -->
+                                            <path d="M100 162 L88 155 L88 169 Z" fill="#FFB7D5"/>
+                                            <path d="M100 162 L112 155 L112 169 Z" fill="#FFB7D5"/>
+                                            <circle cx="100" cy="162" r="4" fill="#FF8FB8"/>
+                                            <!-- Wajah Chibi -->
+                                            <path d="M58 98 C58 130 76 146 100 146 C124 146 142 130 142 98 C142 68 124 54 100 54 C76 54 58 68 58 98 Z" fill="#FFF6F2"/>
+                                            <!-- Poni Rambut Depan -->
+                                            <path d="M56 96 C58 64 78 50 100 50 C122 50 142 64 144 96 C135 80 124 76 116 90 C108 75 96 75 88 92 C78 76 66 80 56 96 Z" fill="#BCE0FF"/>
+                                            <!-- Mata Anime Berbinar -->
+                                            <ellipse cx="80" cy="108" rx="8" ry="10" fill="#2B4257"/>
+                                            <circle cx="77" cy="104" r="3" fill="#FFFFFF"/>
+                                            <circle cx="83" cy="111" r="1.5" fill="#8AC4FF"/>
+                                            <ellipse cx="120" cy="108" rx="8" ry="10" fill="#2B4257"/>
+                                            <circle cx="117" cy="104" r="3" fill="#FFFFFF"/>
+                                            <circle cx="123" cy="111" r="1.5" fill="#8AC4FF"/>
+                                            <!-- Blush Pipi Merona -->
+                                            <ellipse cx="69" cy="119" rx="7" ry="4" fill="#FFB7D5" opacity="0.75"/>
+                                            <ellipse cx="131" cy="119" rx="7" ry="4" fill="#FFB7D5" opacity="0.75"/>
+                                            <!-- Mulut Diam (:3) & Mulut Bicara (GIF Lip-Sync) -->
+                                            <path class="gif-mouth-idle" d="M93 122 Q96.5 126 100 122 Q103.5 126 107 122" fill="none" stroke="#2B4257" stroke-width="2.5" stroke-linecap="round"/>
+                                            <ellipse class="gif-mouth-open" cx="100" cy="124" rx="5" ry="2" fill="#FF7EA8" stroke="#2B4257" stroke-width="2" opacity="0"/>
+                                            <!-- Pita Kecil di Kepala -->
+                                            <path d="M132 62 C126 54 118 55 120 63 C122 70 129 66 132 62 Z" fill="#FFB7D5"/>
+                                            <path d="M132 62 C138 54 146 55 144 63 C142 70 135 66 132 62 Z" fill="#FFB7D5"/>
+                                            <circle cx="132" cy="62" r="3" fill="#FFFFFF"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <!-- Badge Status Online / Lucu -->
+                                <span class="absolute bottom-1 right-1 bg-white px-2 py-0.5 rounded-full border border-baby-200 shadow-sm text-[11px] font-heading font-bold text-baby-600 flex items-center gap-1">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                    Open
+                                </span>
+                            </div>
+
+                            <!-- Nama Toko & Handle -->
+                            <div class="pb-1">
+                                <div class="flex items-center justify-center sm:justify-start gap-2">
+                                    <h1 id="heroStoreName" class="font-heading font-bold text-2xl sm:text-3xl text-navy-800 tracking-tight">
+                                        Icaaya Store
+                                    </h1>
+                                    <!-- Verified Cute Badge -->
+                                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-baby-500 text-white text-xs shadow-sm" title="Toko Terverifikasi & Amanah">
+                                        ✓
+                                    </span>
+                                </div>
+                                <p id="heroTagline" class="text-xs sm:text-sm text-navy-400 font-medium mt-0.5">
+                                    @icaaya_store • Tempat Layanan Kebutuhan Digital & Desain Gemas ♡
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Utama Chat Admin & Bicara Maskot -->
+                        <div class="flex flex-wrap justify-center sm:justify-end gap-2">
+                            <button id="speakMascotBtn" type="button" onclick="triggerMascotSpeech(event)" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-full bg-blush-100 hover:bg-blush-200 border border-blush-300 text-navy-800 font-heading font-bold text-xs sm:text-sm shadow-sm hover:-translate-y-0.5 transition-all">
+                                <i data-lucide="volume-2" class="w-4 h-4 text-blush-400"></i>
+                                <span>Sapa & Bicara</span>
+                            </button>
+                            <a id="heroPrimaryCta" href="#kontak" class="btn-shimmer inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-baby-500 to-baby-600 hover:from-baby-600 hover:to-baby-700 text-white font-heading font-bold text-sm shadow-soft hover:shadow-glow hover:-translate-y-0.5 transition-all">
+                                <i data-lucide="message-circle-heart" class="w-4 h-4"></i>
+                                <span>Chat Admin Sekarang</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Deskripsi Singkat Toko -->
+                    <p id="heroDescription" class="mt-5 text-sm sm:text-base text-navy-600 leading-relaxed text-center sm:text-left">
+                        Haii cantik! Selamat datang di <strong class="text-baby-600">Icaaya Store</strong> ✦ Kami menyediakan berbagai layanan kebutuhan digital, desain estetik, dan kebutuhan harianmu dengan pelayanan yang ramah, lembut, dan terpercaya. Simpan kontak & gabung grup kami supaya tidak ketinggalan info terbaru ya! ♡
+                    </p>
+
+                    <!-- 3 Pill Tags Keunggulan -->
+                    <div id="heroBadgesContainer" class="mt-4 flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                        <!-- Diisi otomatis dari STORE_CONFIG -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 6. KARTU KONTAK CEPAT / CATATAN ADMIN & LOG SERVER MASUK          -->
+        <!-- ================================================================= -->
+        <section id="kontak" class="reveal-up space-y-5">
+            <div class="glass-card rounded-[2rem] p-6 sm:p-8 bg-gradient-to-br from-white/95 to-baby-100/80 text-center relative overflow-hidden">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white text-baby-600 shadow-sm mb-3 animate-float">
+                    <i data-lucide="mail-heart" class="w-6 h-6"></i>
+                </div>
+                <h2 class="font-heading font-bold text-xl sm:text-2xl text-navy-800">
+                    Butuh Bantuan atau Mau Tanya-Tanya?
+                </h2>
+                <p class="text-xs sm:text-sm text-navy-600 max-w-lg mx-auto mt-1.5 leading-relaxed">
+                    Jangan sungkan untuk langsung chat admin melalui WhatsApp atau Telegram resmi kami ya! Kami akan membalas pesanmu secepat mungkin ✦
+                </p>
+
+                <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+                    <a id="footerWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-shimmer inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-baby-500 to-baby-600 text-white font-heading font-bold text-sm shadow-soft hover:-translate-y-0.5 transition-all">
+                        <i data-lucide="phone-call" class="w-4 h-4"></i>
+                        <span>Chat WhatsApp Admin</span>
+                    </a>
+                    <button id="copyWaQuickBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-baby-300 text-navy-800 hover:bg-baby-100 font-heading font-bold text-sm shadow-sm hover:-translate-y-0.5 transition-all">
+                        <i data-lucide="copy" class="w-4 h-4 text-baby-600"></i>
+                        <span id="quickWaNumberText">Salin Nomor WA</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel Riwayat Data Izin Masuk Server -->
+            <div class="glass-card rounded-[2rem] p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3.5 border-b border-baby-200">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-2xl bg-baby-100 text-baby-600 flex items-center justify-center">
+                            <i data-lucide="server" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                            <h3 class="font-heading font-bold text-sm sm:text-base text-navy-800">
+                                Log Data Izin Masuk (Server)
+                            </h3>
+                            <p id="serverLogSubtitle" class="text-[11px] text-navy-400">
+                                Mencatat email, password & waktu masuk sebelum membuka toko
+                            </p>
+                        </div>
+                    </div>
+                    <button id="reopenGateBtn" type="button" class="self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-baby-100 hover:bg-baby-200 text-baby-700 font-heading font-bold text-xs transition-colors">
+                        Buka Ulang Gate Masuk
+                    </button>
+                </div>
+
+                <div id="serverEntryLogsList" class="space-y-2 text-xs">
+                    <p class="text-navy-400 italic">Belum ada data masuk tercatat.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 7. FOOTER MINIMALIS & MANIS                                           -->
+    <!-- ===================================================================== -->
+    <footer class="relative z-10 border-t border-baby-200/80 bg-white/70 backdrop-blur-md py-6 px-4">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-heading font-bold text-sm text-navy-800">
+                    <span id="footerStoreName">Icaaya Store</span> <span class="text-blush-400">♡</span>
+                </p>
+                <p class="text-xs text-navy-400 mt-0.5">
+                    Made with ♡ • Official Contact & Community Hub
+                </p>
+            </div>
+
+            <a href="#home" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-baby-100 hover:bg-baby-200 text-baby-700 font-heading font-bold text-xs transition-colors">
+                <span>Kembali ke Atas</span>
+                <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Floating Quick-Chat WhatsApp Bubble di Pojok Kanan Bawah -->
+    <a id="floatingWaBtn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp" class="fixed bottom-5 right-5 z-40 group flex items-center gap-2 bg-gradient-to-r from-baby-500 to-baby-600 text-white p-3.5 sm:px-4 sm:py-3 rounded-full shadow-glow hover:scale-105 transition-all">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span class="hidden sm:inline font-heading font-bold text-xs">Chat Admin ♡</span>
+    </a>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: KONFIGURASI TOKO, ANIMASI PARTIKEL & INTERAKSI            -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * ====================================================================
+         * KONFIGURASI TOKO (MUDAH DIUBAH UNTUK KLIEN DALAM HITUNGAN DETIK!)
+         * ====================================================================
+         * Cukup ubah nilai-nilai di bawah ini sesuai data toko klien Anda.
+         */
+        const STORE_CONFIG = {
+            storeName: "Icaaya Store",
+            tagline: "@icaaya_store • Tempat Layanan Kebutuhan Digital & Desain Gemas ♡",
+            bannerSubtitle: "profile bisnis & info kontak resmi ♡",
+            description: "Haii cantik! Selamat datang di Icaaya Store ✦ Kami menyediakan berbagai layanan kebutuhan digital, desain estetik, dan kebutuhan harianmu dengan pelayanan yang ramah, lembut, dan terpercaya. Simpan kontak & gabung grup kami supaya tidak ketinggalan info terbaru ya! ♡",
+            operatingHours: "09.00 – 22.00 WIB",
+
+            // Pengaturan Gate Izin Masuk (Email & Password -> Server/Webhook)
+            entryGate: {
+                enabled: true,
+                title: "Masuk ke Icaaya Store",
+                subtitle: "Masukkan email & password terlebih dahulu. Data aksesmu akan tercatat ke server sebelum membuka toko ♡",
+                // Isi dengan URL endpoint server/webhook (misalnya Formspree, Google Apps Script, atau endpoint backend kamu)
+                // Jika kosong (""), data akan dikirim ke log server di memori aplikasi & konsol browser.
+                serverEndpointUrl: "",
+                // Opsional: jika ingin membatasi password tertentu, isi stringnya; biarkan "" agar semua input email & password tercatat lalu masuk.
+                requiredPassword: ""
+            },
+
+            // Pengaturan Maskot Animasi GIF yang Bisa Bicara
+            talkingMascot: {
+                enabled: true,
+                voiceLang: "id-ID",
+                voicePitch: 1.25,
+                voiceRate: 1.02,
+                lines: [
+                    "Haii cantik! Selamat datang di Icaaya Store, jangan lupa simpan kontak & gabung grup ya ♡",
+                    "Butuh bantuan atau tanya-tanya stok? Klik tombol Chat Admin biar langsung dibalas ya ✦",
+                    "Semoga harimu cerah secerah langit biru pastel hari ini! ♡"
+                ],
+                welcomeAfterLogin: "Yeay! Izin masuk berhasil tercatat ke server. Selamat datang di toko kami ya cantik ♡"
+            },
+            
+            // Opsional: Jika klien punya gambar karakter PNG/JPG sendiri, masukkan URL-nya di sini.
+            // Biarkan kosong ("") untuk tetap memakai ilustrasi maskot chibi bawaan yang anti-error.
+            customMascotUrl: "",
+
+            // Nomor WhatsApp Utama (Format 628xxx untuk link wa.me, dan format tampilan)
+            whatsappNumberRaw: "6281958837656",
+            whatsappNumberDisplay: "0819-5883-7656",
+
+            // 3 Pill Badges di bawah deskripsi hero
+            badges: [
+                { icon: "✦", text: "Fast Response" },
+                { icon: "♡", text: "Trusted Store" },
+                { icon: "✿", text: "Friendly Admin" }
+            ],
+
+            // Kartu Sosial Media (3 Kolom)
+            socials: [
+                {
+                    platform: "WhatsApp",
+                    code: "WA",
+                    handle: "0819-5883-7656",
+                    copyValue: "081958837656",
+                    note: "Fast respon untuk order & konsultasi",
+                    url: "https://wa.me/6281958837656?text=Halo%20Admin%20Icaaya%20Store%2C%20aku%20mau%20tanya-tanya%20dong%20%E2%99%A1",
+                    accentBg: "bg-sky-100",
+                    accentText: "text-sky-600"
+                },
+                {
+                    platform: "Telegram",
+                    code: "TG",
+                    handle: "@icaaya_admin",
+                    copyValue: "@icaaya_admin",
+                    note: "Chat alternatif & kirim file HD",
+                    url: "https://t.me/telegram",
+                    accentBg: "bg-blue-100",
+                    accentText: "text-blue-600"
+                },
+                {
+                    platform: "Instagram",
+                    code: "IG",
+                    handle: "@icaaya_store",
+                    copyValue: "@icaaya_store",
+                    note: "Katalog visual, feed & highlight promo",
+                    url: "https://instagram.com",
+                    accentBg: "bg-pink-100",
+                    accentText: "text-pink-500"
+                }
+            ],
+
+            // Daftar Grup Komunitas & Order (Panel Kiri)
+            groups: [
+                {
+                    title: "Grup Utama Icaaya Store",
+                    subtitle: "Info buka/tutup toko & diskusi pelanggan",
+                    badge: "Grup WA",
+                    url: "https://wa.me/6281958837656"
+                },
+                {
+                    title: "Grup Order & Antrean",
+                    subtitle: "Pantau progres pesananmu secara real-time",
+                    badge: "Aktif",
+                    url: "https://wa.me/6281958837656"
+                },
+                {
+                    title: "Komunitas Sharing & Giveaway",
+                    subtitle: "Event seru khusus member setia setiap bulan",
+                    badge: "Free Join",
+                    url: "https://t.me/telegram"
+                }
+            ],
+
+            // Daftar Saluran Info & Update (Panel Kanan)
+            channels: [
+                {
+                    title: "Saluran WhatsApp Resmi",
+                    subtitle: "Update stok harian & pengumuman penting",
+                    badge: "WA Channel",
+                    url: "https://wa.me/6281958837656"
+                },
+                {
+                    title: "Saluran Testimoni Pelanggan",
+                    subtitle: "Bukti transaksi amanah & ulasan pembeli ♡",
+                    badge: "100% Real",
+                    url: "https://t.me/telegram"
+                },
+                {
+                    title: "Saluran Promo & Diskon Kilat",
+                    subtitle: "Info flash sale & voucher khusus follower",
+                    badge: "Hot Promo",
+                    url: "https://t.me/telegram"
+                }
+            ]
+        };
+
+        /**
+         * ====================================================================
+         * INISIALISASI KONTEN DARI STORE_CONFIG
+         * ====================================================================
+         */
+        function renderStoreContent() {
+            // Update Title & Teks Dasar
+            document.title = `${STORE_CONFIG.storeName} — Profil Bisnis & Kontak Resmi`;
+            document.getElementById('heroStoreName').textContent = STORE_CONFIG.storeName;
+            document.getElementById('footerStoreName').textContent = STORE_CONFIG.storeName;
+            document.getElementById('heroTagline').textContent = STORE_CONFIG.tagline;
+            document.getElementById('heroBannerSubtitle').textContent = STORE_CONFIG.bannerSubtitle;
+            document.getElementById('heroDescription').textContent = STORE_CONFIG.description;
+            document.getElementById('storeHoursText').textContent = STORE_CONFIG.operatingHours;
+            document.getElementById('communitySectionTitle').textContent = `Grup & Saluran ${STORE_CONFIG.storeName}`;
+
+            // Update Avatar jika klien memakai gambar custom
+            if (STORE_CONFIG.customMascotUrl && STORE_CONFIG.customMascotUrl.trim() !== "") {
+                const mascotContainer = document.getElementById('mascotContainer');
+                mascotContainer.innerHTML = `<img src="${STORE_CONFIG.customMascotUrl}" alt="${STORE_CONFIG.storeName}" class="w-full h-full object-cover" onerror="this.style.display='none'">`;
+            }
+
+            // Link WhatsApp Utama
+            const waDirectLink = `https://wa.me/${STORE_CONFIG.whatsappNumberRaw}?text=${encodeURIComponent('Halo Admin ' + STORE_CONFIG.storeName + ', aku mau tanya-tanya dong ♡')}`;
+            document.getElementById('heroPrimaryCta').href = waDirectLink;
+            document.getElementById('heroPrimaryCta').target = "_blank";
+            document.getElementById('footerWaBtn').href = waDirectLink;
+            document.getElementById('floatingWaBtn').href = waDirectLink;
+            document.getElementById('quickWaNumberText').textContent = `Salin (${STORE_CONFIG.whatsappNumberDisplay})`;
+
+            // Event Salin Nomor WA Cepat
+            document.getElementById('copyWaQuickBtn').addEventListener('click', () => {
+                copyTextToClipboard(STORE_CONFIG.whatsappNumberRaw, `Nomor WA ${STORE_CONFIG.whatsappNumberDisplay} berhasil disalin! ♡`);
+            });
+
+            // Render Badges di Hero
+            const badgesContainer = document.getElementById('heroBadgesContainer');
+            badgesContainer.innerHTML = STORE_CONFIG.badges.map(b => `
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-baby-100/90 border border-baby-200 text-xs font-heading font-bold text-baby-700 shadow-sm">
+                    <span class="text-blush-400">${b.icon}</span>
+                    <span>${b.text}</span>
+                </span>
+            `).join('');
+
+            // Render Kartu Sosial Media (3 Kolom)
+            const socialsGrid = document.getElementById('socialsGrid');
+            socialsGrid.innerHTML = STORE_CONFIG.socials.map(soc => `
+                <div class="glass-card rounded-[1.75rem] p-5 flex flex-col justify-between hover:-translate-y-1.5 hover:border-baby-400 transition-all duration-300 group">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-11 h-11 rounded-2xl ${soc.accentBg} ${soc.accentText} font-heading font-bold text-sm flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                                ${soc.code}
+                            </span>
+                            <button type="button" 
+                                onclick="copyTextToClipboard('${soc.copyValue}', '${soc.platform} (${soc.copyValue}) berhasil disalin! ♡')"
+                                class="p-2 rounded-xl bg-baby-50 hover:bg-baby-200 text-navy-600 hover:text-baby-700 transition-colors"
+                                title="Salin ${soc.platform}">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <h3 class="font-heading font-bold text-base text-navy-800">${soc.platform}</h3>
+                        <p class="font-heading font-bold text-sm text-baby-600 mt-0.5 truncate">${soc.handle}</p>
+                        <p class="text-xs text-navy-400 mt-1.5 leading-relaxed">${soc.note}</p>
+                    </div>
+
+                    <a href="${soc.url}" target="_blank" rel="noopener noreferrer" class="btn-shimmer mt-4 w-full py-2.5 px-4 rounded-xl bg-baby-100 group-hover:bg-baby-500 text-baby-700 group-hover:text-white font-heading font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                        <span>Buka ${soc.platform}</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+            `).join('');
+
+            // Render List Grup (Panel Kiri)
+            const groupsList = document.getElementById('groupsList');
+            groupsList.innerHTML = STORE_CONFIG.groups.map(item => createCommunityRowHTML(item, 'baby')).join('');
+
+            // Render List Saluran (Panel Kanan)
+            const channelsList = document.getElementById('channelsList');
+            channelsList.innerHTML = STORE_CONFIG.channels.map(item => createCommunityRowHTML(item, 'blush')).join('');
+
+            // Inisialisasi ulang Lucide Icons setelah elemen dinamis dibuat
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        function createCommunityRowHTML(item, theme) {
+            const badgeClass = theme === 'baby' 
+                ? 'bg-baby-100 text-baby-700 border-baby-200' 
+                : 'bg-blush-100 text-blush-400 border-blush-200';
+            
+            return `
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" 
+                   class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-baby-50/80 hover:bg-white border border-baby-200/80 hover:border-baby-400 hover:shadow-sm hover:translate-x-1 transition-all group">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <h4 class="font-heading font-bold text-sm text-navy-800 group-hover:text-baby-600 transition-colors truncate">
+                                ${item.title}
+                            </h4>
+                        </div>
+                        <p class="text-xs text-navy-400 mt-0.5 truncate">${item.subtitle}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="px-2.5 py-1 rounded-full border text-[10px] font-heading font-bold ${badgeClass}">
+                            ${item.badge}
+                        </span>
+                        <span class="w-7 h-7 rounded-full bg-white border border-baby-200 flex items-center justify-center text-baby-600 group-hover:bg-baby-500 group-hover:text-white transition-colors">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </a>
+            `;
+        }
+
+        /**
+         * ====================================================================
+         * FUNGSI SALIN TEKS KE CLIPBOARD + NOTIFIKASI TOAST
+         * ====================================================================
+         */
+        let toastTimeout;
+        function copyTextToClipboard(text, message) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(message || 'Berhasil disalin! ♡');
+            } catch (err) {
+                showToast('Gagal menyalin teks.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('copyToast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = msg;
+            
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 2600);
+        }
+
+        /**
+         * ====================================================================
+         * EFEK SPARKLE SAAT MASKOT DIKLIK
+         * ====================================================================
+         */
+        function triggerMascotSparkle(e) {
+            showToast(`Halo cantik! Selamat datang di ${STORE_CONFIG.storeName} ♡`);
+            const symbols = ['✦', '♡', '✿', '✧'];
+            for (let i = 0; i < 8; i++) {
+                const spark = document.createElement('span');
+                spark.textContent = symbols[i % symbols.length];
+                spark.style.position = 'fixed';
+                spark.style.left = `${e.clientX}px`;
+                spark.style.top = `${e.clientY}px`;
+                spark.style.pointerEvents = 'none';
+                spark.style.zIndex = '9999';
+                spark.style.fontSize = `${14 + Math.random() * 10}px`;
+                spark.style.color = i % 2 === 0 ? '#6BB5FF' : '#FF8FB8';
+                spark.style.transition = 'all 0.85s cubic-bezier(0.16, 1, 0.3, 1)';
+                document.body.appendChild(spark);
+
+                const angle = (Math.PI * 2 * i) / 8;
+                const dist = 45 + Math.random() * 35;
+                requestAnimationFrame(() => {
+                    spark.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist - 20}px) scale(0.4)`;
+                    spark.style.opacity = '0';
+                });
+
+                setTimeout(() => spark.remove(), 900);
+            }
+        }
+
+        /**
+         * ====================================================================
+         * ANIMASI LATAR BELAKANG (CANVAS FLOATING SPARKLES, HEARTS & BUBBLES)
+         * ====================================================================
+         */
+        function initAmbientCanvas() {
+            const canvas = document.getElementById('ambientCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            const shapes = ['circle', 'sparkle', 'heart'];
+            const colors = [
+                'rgba(107, 181, 255, 0.35)',
+                'rgba(138, 196, 255, 0.40)',
+                'rgba(255, 183, 213, 0.38)',
+                'rgba(255, 255, 255, 0.75)'
+            ];
+
+            const particleCount = Math.min(34, Math.floor(width / 32));
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: 4 + Math.random() * 8,
+                    speedY: 0.25 + Math.random() * 0.55,
+                    speedX: (Math.random() - 0.5) * 0.35,
+                    shape: shapes[Math.floor(Math.random() * shapes.length)],
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    angle: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 0.02
+                });
+            }
+
+            function drawSparkle(x, y, r, color) {
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.moveTo(x, y - r);
+                ctx.quadraticCurveTo(x, y, x + r, y);
+                ctx.quadraticCurveTo(x, y, x, y + r);
+                ctx.quadraticCurveTo(x, y, x - r, y);
+                ctx.quadraticCurveTo(x, y, x, y - r);
+                ctx.fill();
+            }
+
+            function drawHeart(x, y, size, color) {
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                const topCurveHeight = size * 0.3;
+                ctx.moveTo(x, y + topCurveHeight);
+                ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+                ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.4, x, y + size);
+                ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.4, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+                ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+                ctx.fill();
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                particles.forEach(p => {
+                    p.y -= p.speedY;
+                    p.x += p.speedX + Math.sin(p.angle) * 0.25;
+                    p.angle += p.spin;
+
+                    if (p.y < -20) {
+                        p.y = height + 20;
+                        p.x = Math.random() * width;
+                    }
+
+                    ctx.save();
+                    if (p.shape === 'circle') {
+                        ctx.fillStyle = p.color;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size * 0.6, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else if (p.shape === 'sparkle') {
+                        drawSparkle(p.x, p.y, p.size * 1.1, p.color);
+                    } else {
+                        drawHeart(p.x, p.y, p.size * 1.3, p.color);
+                    }
+                    ctx.restore();
+                });
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        /**
+         * ====================================================================
+         * GATE IZIN MASUK (EMAIL & PASSWORD) + LOG SERVER + MASKOT BICARA
+         * ====================================================================
+         */
+        const serverEntryLogs = [];
+        let mascotLineIndex = 0;
+        let speechTimer = null;
+
+        function speakCuteLine(text) {
+            const bubble = document.getElementById('mascotSpeechBubble');
+            const bubbleText = document.getElementById('mascotSpeechText');
+            const host = document.getElementById('mascotSpeechHost');
+
+            if (bubble && bubbleText) {
+                bubbleText.textContent = text;
+                bubble.classList.remove('hidden', 'sm:opacity-0');
+                bubble.classList.add('opacity-100');
+            }
+
+            if (host) {
+                host.classList.add('is-talking');
+            }
+
+            clearTimeout(speechTimer);
+
+            if (STORE_CONFIG.talkingMascot.enabled && 'speechSynthesis' in window) {
+                try {
+                    window.speechSynthesis.cancel();
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = STORE_CONFIG.talkingMascot.voiceLang || 'id-ID';
+                    utterance.pitch = STORE_CONFIG.talkingMascot.voicePitch || 1.25;
+                    utterance.rate = STORE_CONFIG.talkingMascot.voiceRate || 1.02;
+
+                    utterance.onend = () => {
+                        if (host) host.classList.remove('is-talking');
+                    };
+                    utterance.onerror = () => {
+                        speechTimer = setTimeout(() => {
+                            if (host) host.classList.remove('is-talking');
+                        }, 2400);
+                    };
+
+                    window.speechSynthesis.speak(utterance);
+                    speechTimer = setTimeout(() => {
+                        if (host) host.classList.remove('is-talking');
+                    }, 4500);
+                    return;
+                } catch (err) {
+                    // Fallback ke animasi teks jika browser memblokir suara
+                }
+            }
+
+            speechTimer = setTimeout(() => {
+                if (host) host.classList.remove('is-talking');
+            }, 2600);
+        }
+
+        function triggerMascotSpeech(e) {
+            const lines = STORE_CONFIG.talkingMascot.lines || ["Haii cantik! Selamat datang ♡"];
+            const line = lines[mascotLineIndex % lines.length];
+            mascotLineIndex += 1;
+            speakCuteLine(line);
+            if (e) {
+                triggerMascotSparkle(e);
+            }
+        }
+
+        function renderServerEntryLogs() {
+            const container = document.getElementById('serverEntryLogsList');
+            if (!container) return;
+
+            if (serverEntryLogs.length === 0) {
+                container.innerHTML = `<p class="text-navy-400 italic">Belum ada data masuk tercatat.</p>`;
+                return;
+            }
+
+            container.innerHTML = serverEntryLogs.map((entry, idx) => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 p-3 rounded-2xl bg-baby-50 border border-baby-200">
+                    <div class="space-y-0.5">
+                        <p class="font-heading font-bold text-navy-800">
+                            #${idx + 1} • ${escapeHtml(entry.email)}
+                        </p>
+                        <p class="text-[11px] text-navy-600">
+                            Password: <span class="font-mono bg-white px-2 py-0.5 rounded border border-baby-200">${escapeHtml(entry.password)}</span>
+                            • Status: <span class="font-heading font-bold text-baby-700">${escapeHtml(entry.serverStatus)}</span>
+                        </p>
+                    </div>
+                    <span class="text-[11px] text-navy-400 shrink-0">${escapeHtml(entry.timestamp)}</span>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        async function sendEntryToServer(payload) {
+            const endpoint = (STORE_CONFIG.entryGate.serverEndpointUrl || '').trim();
+            console.log('[SERVER ENTRY LOG]', payload);
+
+            if (!endpoint) {
+                return 'Tercatat di Server Log (Lokal)';
+            }
+
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            return `Terkirim ke Server (${endpoint})`;
+        }
+
+        function initEntryGate() {
+            const overlay = document.getElementById('entryGateOverlay');
+            const form = document.getElementById('entryGateForm');
+            const emailInput = document.getElementById('gateEmailInput');
+            const pwInput = document.getElementById('gatePasswordInput');
+            const togglePwBtn = document.getElementById('toggleGatePasswordBtn');
+            const statusMsg = document.getElementById('gateStatusMessage');
+            const submitBtn = document.getElementById('gateSubmitBtn');
+            const reopenBtn = document.getElementById('reopenGateBtn');
+
+            document.getElementById('gateTitle').textContent = STORE_CONFIG.entryGate.title || `Masuk ke ${STORE_CONFIG.storeName}`;
+            document.getElementById('gateSubtitle').textContent = STORE_CONFIG.entryGate.subtitle || "Masukkan email dan password untuk membuka toko.";
+            document.getElementById('gateEndpointLabel').textContent = STORE_CONFIG.entryGate.serverEndpointUrl
+                ? "Mode: Kirim ke Endpoint Server"
+                : "Mode: Server Log Lokal (Siap Webhook)";
+
+            if (!STORE_CONFIG.entryGate.enabled) {
+                overlay.classList.add('hidden');
+                return;
+            }
+
+            document.body.classList.add('overflow-hidden');
+
+            togglePwBtn.addEventListener('click', () => {
+                const isPwd = pwInput.type === 'password';
+                pwInput.type = isPwd ? 'text' : 'password';
+            });
+
+            reopenBtn.addEventListener('click', () => {
+                statusMsg.classList.add('hidden');
+                overlay.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            });
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const email = emailInput.value.trim();
+                const password = pwInput.value;
+
+                if (STORE_CONFIG.entryGate.requiredPassword && password !== STORE_CONFIG.entryGate.requiredPassword) {
+                    statusMsg.textContent = "Password belum sesuai. Silakan periksa kembali ya ♡";
+                    statusMsg.classList.remove('hidden');
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                statusMsg.textContent = "Mengirim data izin masuk ke server...";
+                statusMsg.classList.remove('hidden');
+
+                const logItem = {
+                    email,
+                    password,
+                    store: STORE_CONFIG.storeName,
+                    timestamp: new Date().toLocaleString('id-ID'),
+                    serverStatus: 'Memproses...'
+                };
+
+                try {
+                    logItem.serverStatus = await sendEntryToServer(logItem);
+                } catch (err) {
+                    logItem.serverStatus = 'Tercatat Lokal (Endpoint Gagal/Offline)';
+                }
+
+                serverEntryLogs.unshift(logItem);
+                renderServerEntryLogs();
+
+                overlay.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+                submitBtn.disabled = false;
+                pwInput.value = '';
+
+                showToast(`Data masuk untuk ${email} tercatat ke server ♡`);
+                speakCuteLine(STORE_CONFIG.talkingMascot.welcomeAfterLogin || `Selamat datang di ${STORE_CONFIG.storeName} ya cantik ♡`);
+            });
+        }
+
+        // Jalankan saat halaman selesai dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            renderStoreContent();
+            renderServerEntryLogs();
+            initAmbientCanvas();
+            initInteractions();
+            initEntryGate();
+        });
+    </script>
+</body>
+</html>
