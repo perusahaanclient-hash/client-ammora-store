@@ -368,7 +368,7 @@ main, footer {
             </div>
         </section>
 
-        <!-- TENTANG -->
+       
         <section id="tentang" class="reveal-up">
             <div class="glass-card rounded-[2rem] p-6 sm:p-8 relative overflow-hidden">
                 <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-baby-200/40 blur-xl pointer-events-none"></div>
@@ -406,7 +406,7 @@ main, footer {
             </div>
         </section>
 
-        <!-- SOSIAL MEDIA -->
+        
         <section id="sosmed" class="reveal-up">
             <div class="text-center mb-5">
                 <span class="text-[11px] font-heading font-bold uppercase tracking-widest text-baby-600">✦ Connect With Us ✦</span>
@@ -416,7 +416,7 @@ main, footer {
             <div id="socialsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
         </section>
 
-        <!-- SALURAN -->
+        
         <section id="komunitas" class="reveal-up">
             <div class="text-center mb-5">
                 <span class="text-[11px] font-heading font-bold uppercase tracking-widest text-baby-600">♡ Join Our Community ♡</span>
@@ -426,7 +426,7 @@ main, footer {
             <div id="saluranGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
         </section>
 
-        <!-- KONTAK -->
+        
         <section id="kontak" class="reveal-up">
             <div class="glass-card rounded-[2rem] p-6 sm:p-8 bg-gradient-to-br from-white/95 to-baby-100/80 text-center relative overflow-hidden">
                 <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white text-baby-600 shadow-sm mb-3 animate-float">
@@ -450,7 +450,7 @@ main, footer {
         </section>
     </main>
 
-    <!-- FOOTER -->
+    
     <footer class="relative z-10 border-t border-baby-200/80 bg-white/70 backdrop-blur-md py-6 px-4">
         <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div>
@@ -469,11 +469,9 @@ main, footer {
         <span class="hidden sm:inline font-heading font-bold text-xs">Chat Admin ♡</span>
     </a>
 
-    <!-- ===================================================================== -->
-    <!-- JAVASCRIPT (semua di bawah, setelah elemen HTML ada)                  -->
-    <!-- ===================================================================== -->
+    
     <script>
-        /* ================= KONFIGURASI TOKO ================= */
+        
         const STORE_CONFIG = {
             storeName: "ammora store",
             tagline: "@ammorastoree\n• Tempat Layanan Kebutuhan Digital & Desain Gemas ♡",
@@ -483,8 +481,7 @@ main, footer {
             openHour: 8, openMinute: 0,
             closeHour: 20, closeMinute: 30,
 
-            // Kosongkan ("") untuk memakai maskot SVG bawaan.
-            // Kalau file tidak ketemu, otomatis balik ke maskot SVG.
+            
             customMascotUrl: "ammore store.JPEG",
 
             whatsappNumberRaw: "6285178420607",
@@ -518,7 +515,7 @@ main, footer {
                     image: "ig.jpeg",
                     handle: "@ammorastoree", copyValue: "@ammorastoree",
                     note: "Katalog visual, feed & highlight promo",
-                    url: "https://www.instagram.com/ammorastoree",   // <- cek lagi: sebelumnya "aammorastoree"
+                    url: "https://www.instagram.com/ammorastoree",   
                     accentBg: "bg-pink-100", accentText: "text-pink-500"
                 }
             ],
@@ -616,7 +613,7 @@ main, footer {
             document.getElementById('heroDescription').textContent = C.description;
             document.getElementById('storeHoursText').textContent = C.operatingHours;
 
-            // Foto maskot custom, dengan fallback ke SVG bawaan jika file tidak ketemu
+            
             if (C.customMascotUrl && C.customMascotUrl.trim() !== "") {
                 const box = document.getElementById('mascotContainer');
                 const fallbackHTML = box.innerHTML;
@@ -628,7 +625,7 @@ main, footer {
                 img.src = encodeURI(C.customMascotUrl);
             }
 
-            // Link WhatsApp
+           
             const waLink = `https://wa.me/${C.whatsappNumberRaw}?text=${encodeURIComponent('Halo Admin ' + C.storeName + ', aku mau tanya-tanya dong ♡')}`;
             const cta = document.getElementById('heroPrimaryCta');
             cta.href = waLink; cta.target = "_blank"; cta.rel = "noopener noreferrer";
@@ -639,13 +636,13 @@ main, footer {
                 copyTextToClipboard(C.whatsappNumberRaw, `Nomor WA ${C.whatsappNumberDisplay} berhasil disalin! ♡`);
             });
 
-            // Badges
+            
             document.getElementById('heroBadgesContainer').innerHTML = C.badges.map(b => `
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-baby-100/90 border border-baby-200 text-xs font-heading font-bold text-baby-700 shadow-sm">
                     <span class="text-blush-400">${esc(b.icon)}</span><span>${esc(b.text)}</span>
                 </span>`).join('');
 
-            // Sosial media & saluran
+            
             document.getElementById('socialsGrid').innerHTML = C.socials.map(s =>
                 cardHTML(s, s.platform, `Buka ${s.platform}`, s.copyValue, `${s.platform} (${s.copyValue}) berhasil disalin! ♡`)
             ).join('');
@@ -653,7 +650,7 @@ main, footer {
                 cardHTML(s, s.title, 'Gabung Saluran', s.url, `Link ${s.title} berhasil disalin! ♡`)
             ).join('');
 
-            // Tombol salin (event delegation, aman dari tanda kutip)
+            
             document.querySelectorAll('.copy-btn').forEach(btn => {
                 btn.addEventListener('click', () => copyTextToClipboard(btn.dataset.copy, btn.dataset.msg));
             });
@@ -663,7 +660,7 @@ main, footer {
             if (window.lucide) lucide.createIcons();
         }
 
-        /* ================= SALIN + TOAST ================= */
+        
         let toastTimeout;
         function copyTextToClipboard(text, message) {
             const ta = document.createElement('textarea');
@@ -688,7 +685,7 @@ main, footer {
             }, 2600);
         }
 
-        /* ================= SPARKLE MASKOT ================= */
+        
         function triggerMascotSparkle(e) {
             showToast(`Halo cantik! Selamat datang di ${STORE_CONFIG.storeName} ♡`);
             const symbols = ['✦', '♡', '✿', '✧'];
@@ -712,7 +709,7 @@ main, footer {
             }
         }
 
-        /* ================= PARTIKEL LATAR ================= */
+        
         function initAmbientCanvas() {
             const canvas = document.getElementById('ambientCanvas');
             const ctx = canvas.getContext('2d');
@@ -767,7 +764,7 @@ main, footer {
             })();
         }
 
-        /* ================= MENU MOBILE & SCROLL REVEAL ================= */
+        
         function initInteractions() {
             const btn = document.getElementById('mobileMenuBtn');
             const drawer = document.getElementById('mobileMenuDrawer');
@@ -780,14 +777,14 @@ main, footer {
             document.querySelectorAll('.reveal-up').forEach(el => obs.observe(el));
         }
 
-        /* ================= MARQUEE: bergerak terus + ngebut saat scroll ================= */
+        
         function initMarquee() {
             const state = [...document.querySelectorAll('.marquee-track')].map(el => ({ el, dir: +el.dataset.dir || -1, x: 0, w: 0 }));
 
             function measure() {
                 state.forEach(s => {
-                    s.w = s.el.scrollWidth / 4;            // lebar 1 set teks (ada 4 salinan)
-                    if (s.dir > 0 && s.x === 0) s.x = -s.w; // baris arah kanan mulai dari kiri
+                    s.w = s.el.scrollWidth / 4;            
+                    if (s.dir > 0 && s.x === 0) s.x = -s.w; 
                 });
             }
             measure();
@@ -822,13 +819,13 @@ main, footer {
     const flight  = document.getElementById('flight');
     if (!plane || !faint || !solid || !maskP) return;
 
-    const ANGLE_OFFSET = 20;   // kalau hidung pesawat miring dari garis, ubah angka ini
-    const HALF = 28;           // setengah ukuran pesawat (56px) supaya titik pusat pas di garis
+    const ANGLE_OFFSET = 20;   
+    const HALF = 28;          
 
     let L = 1, docH = 0;
-    let current = 0;           // posisi pesawat di sepanjang garis (px)
+    let current = 0;           
 
-    // Bangun jalur zig-zag halus dari atas sampai bawah halaman
+    
     function buildPath() {
         const W = document.documentElement.clientWidth;
         const H = Math.max(document.documentElement.scrollHeight, window.innerHeight * 2);
@@ -844,7 +841,7 @@ main, footer {
             const x = (i % 2) ? W - padX : padX;
             const y = top + (bottom - top) * (i / steps);
             const my = (py + y) / 2;
-            d += ` C ${px} ${my}, ${x} ${my}, ${x} ${y}`;   // kurva S yang mulus
+            d += ` C ${px} ${my}, ${x} ${my}, ${x} ${y}`;   
             px = x; py = y;
         }
         [faint, solid, maskP].forEach(p => p.setAttribute('d', d));
@@ -864,16 +861,16 @@ main, footer {
     window.addEventListener('resize', buildPath);
     window.addEventListener('load', buildPath);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildPath);
-    // kalau tinggi halaman berubah (gambar/kartu selesai render), jalur dihitung ulang
+    
     new ResizeObserver(() => {
         if (document.documentElement.scrollHeight !== docH) buildPath();
     }).observe(document.body);
 
     (function animate() {
-        // gerak halus menuju target (efek inersia)
+        
         current += (targetLength() - current) * 0.08;
 
-        // titik di garis + arah garis di titik itu
+       
         const p1 = faint.getPointAtLength(current);
         const p2 = faint.getPointAtLength(Math.min(L, current + 2));
         const p0 = faint.getPointAtLength(Math.max(0, current - 2));
@@ -882,7 +879,7 @@ main, footer {
         plane.style.transform =
             `translate3d(${(p1.x - HALF).toFixed(1)}px, ${(p1.y - HALF).toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg)`;
 
-        // tampilkan garis tegas hanya sampai posisi pesawat
+       
         maskP.style.strokeDasharray = `${current.toFixed(1)} ${L}`;
 
         requestAnimationFrame(animate);
